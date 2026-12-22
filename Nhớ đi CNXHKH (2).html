@@ -1,0 +1,1411 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Nhớ đi CNXHKH</title>
+<meta name="claude:search" content="Trang ôn thi viết môn chủ nghĩa xã hội khoa học với 10 câu của đề cương. Học thuộc bằng cách ẩn dần nội dung theo 5 mức, điền khuyết, viết lại từ trí nhớ rồi đối chiếu, ôn theo lịch lặp lại và thi thử có đồng hồ. Có đếm ngược ngày thi. Giao diện xanh dương với linh vật chim bồ câu đội mũ tốt nghiệp, gần giống Anki dành cho bài tự luận.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one narrow column. Thư viện -> bộ thẻ -> phiên học (một thẻ lớn, thanh tiến độ phía trên). Màu lấy từ logo: xanh #2160EB, xanh navy, vàng mũ tốt nghiệp. */
+:root{
+  --bg:#F3F6FD; --surface:#FFFFFF; --surface-2:#E9EFFC; --fg:#0F1B4D; --muted:#566190; --line:#D3DBF1;
+  --accent:#2160EB; --accent-fg:#FFFFFF; --accent-soft:#DCE6FD; --accent-ink:#1544A8;
+  --gold:#FCC54A; --gold-ink:#5E4200;
+  --good:#157A4C; --good-bg:#DCF3E7; --bad:#B93434; --bad-bg:#FBE2E2;
+  --font-display:'Baloo 2','Be Vietnam Pro',system-ui,sans-serif;
+  --font-body:'Be Vietnam Pro',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --r:16px; --r-sm:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0A1230; --surface:#121D47; --surface-2:#1A2862; --fg:#EAF0FF; --muted:#9CAAD6; --line:#263670;
+    --accent:#6C97FF; --accent-fg:#071033; --accent-soft:#1D2E70; --accent-ink:#A9C2FF;
+    --gold:#FCC54A; --gold-ink:#FCD98A;
+    --good:#4CD08E; --good-bg:#0F3A2B; --bad:#FF8A8A; --bad-bg:#43202A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0A1230; --surface:#121D47; --surface-2:#1A2862; --fg:#EAF0FF; --muted:#9CAAD6; --line:#263670;
+  --accent:#6C97FF; --accent-fg:#071033; --accent-soft:#1D2E70; --accent-ink:#A9C2FF;
+  --gold:#FCC54A; --gold-ink:#FCD98A;
+  --good:#4CD08E; --good-bg:#0F3A2B; --bad:#FF8A8A; --bad-bg:#43202A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.55;
+  padding-block:20px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+h1,h2,h3{font-family:var(--font-display);line-height:1.15;margin:0;text-wrap:balance}
+h2{font-size:1.35rem} h3{font-size:1.1rem}
+p{margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)} .small{font-size:.85rem}
+.label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+
+/* header */
+.brand{display:flex;align-items:center;gap:12px;min-width:0;background:none;border:0;padding:0;color:inherit;text-align:left}
+button.brand{cursor:pointer}
+.brand img{width:48px;height:48px;border-radius:12px;flex:none}
+.brand b{font-family:var(--font-display);font-size:1.9rem;font-weight:800;line-height:1;color:var(--accent-ink);display:block}
+.brand span{font-size:.85rem;color:var(--muted)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border-radius:999px;
+  border:1.5px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font-weight:600;font-size:.95rem;text-align:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.good{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.btn.bad{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.btn.quiet{border-color:transparent;background:transparent;color:var(--accent-ink);padding-inline:10px}
+.btn.quiet:hover{background:var(--accent-soft)}
+.btn.danger{color:var(--bad)}
+.btn.sm{min-height:36px;padding:4px 12px;font-size:.85rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* surfaces */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stack{display:flex;flex-direction:column;gap:14px}
+.today{background:var(--accent);color:var(--accent-fg);border-radius:var(--r);padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.today b{font-family:var(--font-display);font-size:2.2rem;line-height:1;font-weight:800}
+.today p{opacity:.92}
+.decks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.deck{display:flex;flex-direction:column;gap:12px;text-align:left;cursor:pointer;width:100%}
+.deck:hover{border-color:var(--accent)}
+.deck h3{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tag{font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;background:var(--gold);color:#3A2900;padding:2px 8px;border-radius:999px}
+.bar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:var(--line);gap:2px}
+.bar i{display:block;height:100%}
+.bar .m{background:var(--accent)} .bar .l{background:var(--gold)}
+.legend{display:flex;gap:6px 14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
+.legend b{color:var(--fg);font-variant-numeric:tabular-nums}
+
+/* forms */
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.85rem;font-weight:600}
+input[type=text],textarea,select{width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);resize:vertical}
+input[type=text]:focus,textarea:focus,select:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px var(--accent-soft)}
+textarea{min-height:92px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+
+/* deck screen */
+.modes{display:flex;flex-direction:column;gap:10px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;width:100%;cursor:pointer;padding:14px 16px}
+.mode:hover:not([disabled]){border-color:var(--accent)}
+.mode[disabled]{opacity:.5;cursor:not-allowed}
+.mode .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--accent-soft);display:grid;place-items:center;color:var(--accent-ink)}
+.mode .ic svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.mode b{display:block;font-family:var(--font-display);font-size:1.1rem}
+.mode span{font-size:.85rem;color:var(--muted)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.opts{grid-template-columns:1fr}}
+.item{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .txt{min-width:0;flex:1}
+.item .t{font-weight:700;overflow-wrap:anywhere}
+.item .d{color:var(--muted);font-size:.92rem;overflow-wrap:anywhere}
+.item .d u{text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:3px;color:var(--fg)}
+.item .acts{display:flex;gap:2px;flex:none}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--line)}
+.dot.l{background:var(--gold)} .dot.m{background:var(--accent)}
+.hint{background:var(--accent-soft);color:var(--accent-ink);border-radius:var(--r-sm);padding:10px 12px;font-size:.88rem}
+
+/* study */
+.sbar{display:flex;align-items:center;gap:12px}
+.prog{flex:1;height:10px;background:var(--line);border-radius:99px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:99px;transition:width .25s}
+.sbar .n{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);min-width:3.2em;text-align:right}
+.stage{display:flex;flex-direction:column;gap:16px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.q .big{font-family:var(--font-display);font-size:1.6rem;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+.flash{min-height:230px;display:flex;flex-direction:column;justify-content:center;gap:10px;cursor:pointer;user-select:none;text-align:center}
+.flash.back{text-align:left;background:var(--accent-soft);border-color:transparent}
+.flash .def{font-size:1.1rem;overflow-wrap:anywhere}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:13px 14px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--accent)}
+.opt .k{flex:none;width:26px;height:26px;border-radius:8px;background:var(--surface-2);display:grid;place-items:center;font-weight:700;font-size:.8rem}
+.opt span:last-child{min-width:0;overflow-wrap:anywhere}
+.opt.ok{border-color:var(--good);background:var(--good-bg)} .opt.ok .k{background:var(--good);color:var(--surface)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)} .opt.bad .k{background:var(--bad);color:var(--surface)}
+.opt.dim{opacity:.55}
+.cloze{font-size:1.1rem;line-height:2.3;overflow-wrap:anywhere}
+.blank{display:inline-block;width:6ch;padding:1px 6px;border:0;border-bottom:2.5px solid var(--accent);border-radius:6px 6px 0 0;background:var(--accent-soft);text-align:center;font:inherit;line-height:1.5}
+.blank:focus{outline:none;background:var(--surface-2);border-bottom-color:var(--gold)}
+.cloze .ok{color:var(--good);font-weight:700;background:var(--good-bg);border-radius:6px;padding:1px 6px}
+.cloze .no{color:var(--bad);font-weight:700;background:var(--bad-bg);border-radius:6px;padding:1px 6px}
+.cloze s{opacity:.7}
+.verdict{border-radius:var(--r-sm);padding:12px 14px;font-weight:600}
+.verdict.ok{background:var(--good-bg);color:var(--good)} .verdict.no{background:var(--bad-bg);color:var(--bad)} .verdict.mid{background:var(--accent-soft);color:var(--accent-ink)}
+.ref{background:var(--surface-2);border-radius:var(--r-sm);padding:12px 14px;overflow-wrap:anywhere}
+.ref mark{background:var(--good-bg);color:var(--good);border-radius:4px;padding:0 2px}
+.ref em{font-style:normal;background:var(--bad-bg);color:var(--bad);border-radius:4px;padding:0 2px;font-weight:600}
+.pairs{display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip,.pdef{border:1.5px solid var(--line);background:var(--surface);border-radius:var(--r-sm);cursor:pointer;text-align:left}
+.chip{padding:9px 14px;font-weight:700;border-radius:999px}
+.pdef{padding:11px 14px;width:100%;font-size:.93rem;overflow-wrap:anywhere}
+.chip:hover,.pdef:hover{border-color:var(--accent)}
+.chip.sel,.pdef.sel{border-color:var(--accent);background:var(--accent-soft)}
+.chip.done,.pdef.done{border-color:var(--good);background:var(--good-bg);color:var(--good);opacity:.6;cursor:default}
+.chip.shake,.pdef.shake{border-color:var(--bad);background:var(--bad-bg);animation:sh .3s}
+@keyframes sh{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.score{font-family:var(--font-display);font-size:3.4rem;font-weight:800;line-height:1;color:var(--accent-ink)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.9rem;font-weight:600;z-index:20;max-width:calc(100% - 32px);text-align:center}
+.warn{background:var(--gold);color:#3A2900;border-radius:var(--r-sm);padding:10px 14px;font-size:.9rem}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ===== Thêm cho trang CNXHKH ===== */
+.wrap{max-width:820px}
+body.hasdock{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+h1{font-size:1.8rem}
+.crumb{align-self:flex-start}
+.qtitle{font-size:1.05rem;font-weight:600;line-height:1.5;overflow-wrap:anywhere}
+.score{font-family:var(--font-display);font-size:2.4rem;font-weight:800;line-height:1;color:var(--accent-ink)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.deck .label{margin-bottom:-4px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--surface-2);padding:4px;border-radius:14px}
+.tab{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:600;font-size:.84rem;cursor:pointer;color:var(--muted);padding:4px 2px}
+.tab[aria-selected=true]{background:var(--surface);color:var(--accent-ink);box-shadow:0 1px 3px rgba(15,27,77,.18)}
+.chips-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;min-width:0}
+.chips-row .chip{flex:none;white-space:nowrap;font-weight:600;font-size:.85rem;padding:7px 13px;color:var(--fg)}
+.chip.on{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
+.seg{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.seg button{display:flex;flex-direction:column;align-items:center;gap:1px;min-height:52px;padding:6px 2px;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);cursor:pointer}
+.seg button b{font-family:var(--font-display);font-size:1.15rem;line-height:1}
+.seg button span{font-size:.68rem;color:var(--muted)}
+.seg button.on{background:var(--accent);border-color:var(--accent);color:var(--accent-fg)}
+.seg button.on span{color:var(--accent-fg);opacity:.9}
+.sec .sh{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 12px;flex-wrap:wrap;margin-bottom:10px}
+.sec .sh h3{font-size:1.05rem;min-width:0;flex:1 1 220px}
+.st{font-size:.7rem;font-weight:700;letter-spacing:.03em;padding:2px 9px;border-radius:99px;background:var(--surface-2);color:var(--muted)}
+.st.m{background:var(--good-bg);color:var(--good)} .st.l{background:var(--accent-soft);color:var(--accent-ink)}
+.nd{display:flex;gap:8px;padding:4px 0;line-height:1.65}
+.nd .bl{flex:none;width:14px;text-align:center;color:var(--accent);padding-top:.1em}
+.nd .bl::before{content:"•"}
+.nd.d1{margin-left:16px} .nd.d2{margin-left:32px} .nd.d3{margin-left:48px} .nd.d4{margin-left:64px}
+.nd.d1 .bl::before,.nd.d3 .bl::before{content:"–"}
+.nd.d0 .tx{font-weight:500}
+.nd .tx{min-width:0;flex:1;overflow-wrap:anywhere}
+b.kw{font-weight:700;color:var(--accent-ink)}
+.cnt{display:inline-block;font-size:.68rem;font-weight:700;padding:1px 7px;border-radius:99px;background:var(--gold);color:#3A2900;vertical-align:middle}
+.h{background:var(--accent-soft);border-radius:5px;cursor:pointer;padding:0 1px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.h i{font-style:normal;color:transparent;user-select:none;-webkit-user-select:none}
+.h.fl{color:var(--fg);font-weight:600}
+.h.on,.peek .h{background:transparent}
+.h.on i,.peek .h i{color:inherit}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:15;background:var(--surface);border-top:1px solid var(--line);padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.dock .in{max-width:820px;margin:0 auto;display:flex;gap:10px}
+.dock .btn{flex:1;padding-inline:10px}
+.blank{display:inline-block;max-width:100%;padding:1px 6px;border:0;border-bottom:2.5px solid var(--accent);border-radius:6px 6px 0 0;background:var(--accent-soft);text-align:center;font:inherit;line-height:1.5;vertical-align:baseline;color:var(--fg)}
+.blank:focus{outline:none;background:var(--surface-2);border-bottom-color:var(--gold)}
+.okw{color:var(--good);font-weight:700;background:var(--good-bg);border-radius:6px;padding:1px 5px}
+s.now{color:var(--bad);background:var(--bad-bg);border-radius:6px;padding:1px 5px}
+.ol{margin:8px 0 0;padding-left:20px}
+details.hint summary{cursor:pointer;font-weight:600}
+details.card summary{cursor:pointer;line-height:1.5}
+.chk{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer}
+.chk input{margin-top:.3em;width:18px;height:18px;flex:none}
+input[type=date]{padding:9px 12px;border:1.5px solid var(--line);border-radius:var(--r-sm);background:var(--surface);color:var(--fg)}
+.cmp .pc{font-weight:700;font-variant-numeric:tabular-nums}
+.cmp-sec{display:flex;flex-direction:column;gap:8px;padding:12px 0;border-top:1px solid var(--line)}
+.cmp-sec .top b{min-width:0;flex:1 1 200px;overflow-wrap:anywhere}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.rate button{min-height:40px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);font-weight:600;cursor:pointer}
+.rate button.sel.forget{background:var(--bad-bg);border-color:var(--bad);color:var(--bad)}
+.rate button.sel.vague{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.rate button.sel.sure{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.cmp-block{margin-top:14px}
+.cmp-block h4{margin:0 0 4px;font-family:var(--font-display);font-size:1rem}
+.cr{border-left:4px solid var(--line);padding-left:8px;border-radius:2px}
+.cr.s-ok{border-color:var(--good)} .cr.s-mid{border-color:var(--gold)} .cr.s-no{border-color:var(--bad)}
+em.miss{font-style:normal;background:var(--bad-bg);color:var(--bad);border-radius:4px;padding:0 2px;font-weight:600}
+.lg{font-size:.8rem;padding-left:8px;border-left:4px solid var(--line)} .lg.ok{border-color:var(--good)} .lg.mid{border-color:var(--gold)} .lg.no{border-color:var(--bad)}
+.timer{font-family:var(--font-display);font-size:2.4rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.timer.low{color:var(--bad)}
+.glist{display:flex;flex-direction:column;padding:6px 18px}
+.gl{display:grid;grid-template-columns:minmax(84px,auto) 1fr;gap:4px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.gl:first-child{border-top:0}
+.gl b{font-family:var(--font-display);color:var(--accent-ink)}
+.item{display:flex;gap:12px;padding:10px 0;border-top:1px solid var(--line)} .item:first-child{border-top:0}
+.item .t{font-weight:700} .item .d{color:var(--muted);font-size:.9rem}
+.score{display:block}
+.today .btn{background:var(--surface);color:var(--accent-ink);border-color:transparent}
+@media(max-width:420px){.nd.d1{margin-left:12px}.nd.d2{margin-left:24px}.nd.d3{margin-left:36px}.nd.d4{margin-left:48px}.tab{font-size:.78rem}}
+</style>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+const LOGO="data:image/png;base64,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";
+
+const RAW = [];
+
+/* ===== Câu 1 =====
+   Cú pháp: dòng "# " mở một mục; mỗi 2 dấu cách đầu dòng là một cấp lùi vào;
+   [[từ khóa]] là phần được chọn để ẩn và để điền khuyết. */
+RAW.push({ n: 1, short: 'Sứ mệnh lịch sử của GCCN',
+title: 'Lý luận của chủ nghĩa Mác – Lênin về nội dung sứ mệnh lịch sử của giai cấp công nhân? Điều kiện khách quan và nhân tố chủ quan quy định sứ mệnh lịch sử của giai cấp công nhân?',
+body: `
+# 1.1/ Nội dung sứ mệnh lịch sử của GCCN
+- Khái niệm GCCN ([[5 ý]]):
+  - Là một [[tập đoàn xã hội ổn định]].
+  - Hình thành và phát triển cùng với [[nền đại công nghiệp hiện đại]].
+  - Lao động bằng [[phương thức công nghiệp]] ngày càng hiện đại, có tính xã hội hóa cao.
+  - Đại diện cho [[LLSX và PTSX tiên tiến]].
+  - Trong CNTB: [[không có TLSX chủ yếu]], phải bán sức lao động, bị bóc lột giá trị thặng dư; có sứ mệnh phủ định CNTB, xây dựng CNXH và CNCS.
+- Khái quát SMLS: thông qua [[chính đảng tiền phong]], GCCN tổ chức và [[lãnh đạo nhân dân lao động]] đấu tranh xóa bỏ chế độ người bóc lột người, xóa bỏ CNTB, giải phóng GCCN, nhân dân lao động và toàn nhân loại khỏi áp bức, bóc lột, nghèo nàn, lạc hậu, xây dựng xã hội [[CSCN văn minh]].
+- Nội dung SMLS trên [[ba lĩnh vực]]:
+  - Về [[kinh tế]]: là chủ thể của sản xuất vật chất hiện đại, tạo tiền đề vật chất - kỹ thuật cho xã hội mới; cải tạo QHSX TBCN, xây dựng QHSX XHCN dựa trên chế độ công hữu về TLSX chủ yếu; phát triển sản xuất, nâng cao năng suất lao động.
+  - Về [[chính trị - xã hội]]: cùng nhân dân lao động, dưới sự lãnh đạo của ĐCS, lật đổ sự thống trị của GCTS, giành chính quyền; thiết lập nhà nước kiểu mới, xây dựng dân chủ XHCN; dùng quyền lực nhà nước cải tạo xã hội cũ, xây dựng xã hội mới, thực hiện tiến bộ, công bằng xã hội.
+  - Về [[tư tưởng - văn hóa]]: xây dựng hệ giá trị mới (lao động, công bằng, dân chủ, bình đẳng, tự do), nền văn hóa mới và con người mới; khắc phục tư tưởng, tập quán lạc hậu; củng cố hệ tư tưởng GCCN (chủ nghĩa Mác - Lênin) thay thế hệ tư tưởng GCTS.
+- Giai đoạn hiện nay, SMLS thể hiện khác nhau giữa [[các nước TBCN]] và [[các nước XHCN]]:
+  - Các nước TBCN, về kinh tế: GCCN cải tạo QHSX tư nhân TBCN, từng bước xây dựng QHSX XHCN.
+  - Các nước XHCN, về kinh tế: tiếp tục củng cố, xây dựng QHSX XHCN, phát triển LLSX, xây dựng cơ sở vật chất - kỹ thuật cho CNXH.
+  - Các nước TBCN, về chính trị: trước mắt đấu tranh chống bất công, bất bình đẳng, đòi quyền dân sinh, dân chủ, tiến bộ xã hội; lâu dài giành chính quyền về tay GCCN và nhân dân lao động.
+  - Các nước XHCN, về chính trị: dưới sự lãnh đạo của ĐCS tiếp tục đổi mới, xây dựng CNXH, xây dựng Đảng trong sạch, vững mạnh, thực hiện CNH-HĐH, bảo vệ độc lập, chủ quyền, chống chủ nghĩa đế quốc, thực dân.
+  - Về tư tưởng - văn hóa, ở cả hai nhóm nước: đấu tranh ý thức hệ giữa hệ giá trị GCCN với hệ giá trị GCTS; bảo vệ nền tảng tư tưởng của ĐCS; củng cố niềm tin khoa học vào lý tưởng CNXH; giáo dục chủ nghĩa yêu nước và chủ nghĩa quốc tế chân chính.
+- Kết luận: SMLS của GCCN là quá trình cách mạng [[toàn diện]] trên ba lĩnh vực kinh tế, chính trị - xã hội, văn hóa - tư tưởng; mục tiêu cuối cùng là giải phóng GCCN, nhân dân lao động và toàn nhân loại.
+# 1.2/ Điều kiện khách quan quy định SMLS
+- Nhắc lại: GCCN là giai cấp đại diện LLSX tiên tiến, lao động bằng phương thức công nghiệp hiện đại; SMLS là xóa bỏ CNTB, giải phóng nhân loại, xây dựng xã hội CSCN.
+- [[Ba điều kiện khách quan]]:
+- Một là, [[xu hướng vận động của mâu thuẫn]] trong CNTB:
+  - Mâu thuẫn kinh tế nội tại: [[LLSX xã hội hóa]] ngày càng cao >< [[QHSX dựa trên chế độ chiếm hữu tư nhân TBCN]] về TLSX.
+  - Biểu hiện về mặt xã hội: mâu thuẫn [[GCCN >< GCTS]], mang tính đối kháng về lợi ích.
+  - Dẫn đến hàng loạt phong trào đấu tranh của công nhân, phong trào cộng sản và công nhân quốc tế; CNTB càng phát triển mâu thuẫn càng gay gắt, đòi hỏi phải giải quyết bằng cách mạng xã hội do GCCN dẫn đầu.
+- Hai là, [[địa vị kinh tế - xã hội]] của GCCN (do khách quan quy định):
+  - Về LLSX: là bộ phận quan trọng nhất, đại diện cho LLSX và PTSX tiên tiến, có vai trò phá vỡ QHSX TBCN lạc hậu, mở đường cho LLSX phát triển và có khả năng xây dựng PTSX mới tiến bộ hơn.
+  - Về QHSX: không có TLSX, bị bóc lột, lợi ích cơ bản [[đối lập trực tiếp]] với GCTS, mang tính đối kháng; vì thế cuộc cách mạng họ tiến hành triệt để hơn so với các giai cấp khác như nông dân, trí thức (những lực lượng không thuần nhất, còn có TLSX riêng hoặc dựa vào giai cấp khác).
+- Ba là, [[đặc điểm chính trị - xã hội]] của GCCN ([[bốn đặc điểm]]):
+  - Là giai cấp [[tiên tiến nhất]].
+  - Có tinh thần cách mạng [[triệt để]].
+  - Có [[tổ chức, kỷ luật]] cao (rèn luyện trong môi trường sản xuất công nghiệp).
+  - Có [[bản chất quốc tế]].
+- Kết luận: SMLS của GCCN không do ý muốn chủ quan mà do [[sự vận động khách quan]] của CNTB, địa vị kinh tế - xã hội và đặc điểm chính trị - xã hội của GCCN quy định.
+# 1.3/ Nhân tố chủ quan để thực hiện SMLS
+- Nhắc lại: GCCN là giai cấp đại diện LLSX tiên tiến; SMLS là xóa bỏ CNTB, xây dựng CNXH, CNCS. Điều kiện khách quan là cơ sở, nhưng muốn hiện thực hóa cần có [[nhân tố chủ quan]] ([[ba nhân tố]]):
+- Một là, sự phát triển của [[bản thân GCCN]] về số lượng và chất lượng:
+  - Số lượng: phát triển cùng nền sản xuất công nghiệp.
+  - Chất lượng: nâng cao chuyên môn, trình độ, tay nghề, ý thức tổ chức, kỷ luật và nhận thức chính trị; từ đó [[giác ngộ]] về giai cấp, về vị trí, vai trò của mình; phong trào từ tự phát chuyển sang tự giác.
+- Hai là, [[sự ra đời và phát triển của ĐCS]] (nhân tố hàng đầu, có ý nghĩa quyết định):
+  - Nếu không có Đảng thì rất khó thành công. Ví dụ: các phong trào công nhân đầu thế kỷ XIX như khởi nghĩa thợ dệt Lyon (Pháp), phong trào Hiến chương (Anh), khởi nghĩa thợ dệt Silesia (Đức) đều [[thất bại]] vì thiếu chính đảng và lý luận khoa học soi đường.
+  - Quy luật ra đời của Đảng: kết hợp CNXHKH (chủ nghĩa Mác) với phong trào công nhân.
+  - Vai trò: lãnh đạo chính trị, tham mưu, tổ chức xây dựng xã hội mới; truyền bá lý luận, nâng cao giác ngộ; đề ra đường lối, mục tiêu đúng đắn; tập hợp, tổ chức lực lượng. Quan hệ: GCCN là cơ sở xã hội của Đảng, Đảng là đội tiên phong gồm những thành viên ưu tú nhất của GCCN.
+- Ba là, [[liên minh giai cấp]] giữa GCCN với nông dân, trí thức và các tầng lớp lao động khác:
+  - GCCN không thể thực hiện SMLS đơn độc. Ví dụ: [[Công xã Paris 1871]], GCCN đã không liên minh với người bạn đồng minh tự nhiên của mình là nông dân nên bị cô lập và thất bại sau 72 ngày.
+  - Liên minh do GCCN lãnh đạo thông qua ĐCS.
+- Kết luận: điều kiện khách quan là cơ sở quy định SMLS, nhân tố chủ quan là điều kiện hiện thực hóa; trong đó sự lãnh đạo của ĐCS giữ vai trò [[quyết định]].
+# 1.4/ Liên hệ thực tiễn
+- Thế giới: ở các nước TBCN phát triển, công nhân, công đoàn vẫn đấu tranh đòi tăng lương, giảm giờ làm, an toàn lao động, bảo hiểm xã hội; cách mạng công nghiệp lần thứ tư (tự động hóa, trí tuệ nhân tạo) làm thay đổi cơ cấu GCCN: tăng công nhân tri thức, kỹ thuật cao, đồng thời có nguy cơ mất việc làm.
+- Việt Nam: ĐCSVN ra đời năm 1930 là sự kết hợp chủ nghĩa Mác - Lênin với phong trào công nhân và phong trào yêu nước; nhờ vậy lãnh đạo thắng lợi Cách mạng Tháng Tám 1945, hai cuộc kháng chiến và thống nhất đất nước 1975. Công cuộc Đổi mới từ 1986: công nhân trong các khu công nghiệp tham gia sản xuất điện tử, cơ khí, ô tô, dệt may, góp phần CNH-HĐH và xuất khẩu.
+- Khối liên minh công nhân - nông dân - trí thức là nền tảng của khối đại đoàn kết toàn dân tộc, thể hiện nhân tố chủ quan thứ ba.
+# 1.5/ Liên hệ bản thân
+- Sinh viên chủ động học tập, nắm vững chuyên môn, ngoại ngữ, kỹ năng số; rèn luyện tác phong, kỷ luật, trách nhiệm nghề nghiệp; giữ vững niềm tin vào lý tưởng CNXH và tỉnh táo trước thông tin xuyên tạc về vai trò của GCCN và Đảng.
+# 1.6/ Kết luận chung
+- SMLS của GCCN là quá trình cách mạng toàn diện, nhằm giải phóng giai cấp, dân tộc, xã hội và con người, xây dựng xã hội CSCN.
+- Được quy định bởi [[điều kiện khách quan]] và được hiện thực hóa nhờ [[nhân tố chủ quan]], trong đó vai trò lãnh đạo của ĐCS là quyết định.
+`});
+
+/* ===== Câu 2 ===== */
+RAW.push({ n: 2, short: 'GCCN Việt Nam',
+title: 'Đặc điểm của giai cấp công nhân Việt Nam và nội dung sứ mệnh lịch sử của giai cấp công nhân Việt Nam?',
+body: `
+# 2.1/ Đặc điểm của GCCN Việt Nam
+- Khái niệm (theo giáo trình, Hội nghị lần thứ sáu BCH TW khóa X): [[GCCN Việt Nam]] là một lực lượng xã hội to lớn, đang phát triển, bao gồm những người lao động [[chân tay và trí óc]], làm công hưởng lương trong các loại hình sản xuất, kinh doanh và dịch vụ công nghiệp hoặc sản xuất, kinh doanh, dịch vụ có tính chất công nghiệp.
+- Đặc điểm [[ra đời]]:
+  - Ra đời cuối thế kỷ XIX, đầu thế kỷ XX, gắn với cuộc [[khai thác thuộc địa]] của thực dân Pháp, trong xã hội thuộc địa, nửa phong kiến; ra đời trước giai cấp tư sản dân tộc.
+  - Xuất thân chủ yếu từ [[nông dân]]; gắn bó mật thiết với nông dân và các tầng lớp lao động, thuận lợi cho liên minh công nhân - nông dân - trí thức.
+  - Có [[tinh thần yêu nước]], đoàn kết; trực tiếp chịu áp bức của thực dân và phong kiến, đối kháng trực tiếp với tư bản thực dân Pháp.
+  - Sớm tiếp thu chủ nghĩa Mác - Lênin, sớm có ĐCS lãnh đạo; trưởng thành nhanh về ý thức chính trị, tinh thần cách mạng triệt để, lợi ích giai cấp gắn bó với lợi ích dân tộc.
+  - Hạn chế: chưa qua rèn luyện trong nền công nghiệp hiện đại; trình độ học vấn, tay nghề chưa cao; còn ảnh hưởng tâm lý, tác phong của người sản xuất nhỏ.
+- GCCN Việt Nam [[hiện nay]]:
+  - Tăng nhanh về số lượng, nâng cao về [[chất lượng]]; [[đi đầu]] trong CNH-HĐH, gắn với phát triển kinh tế tri thức và bảo vệ môi trường.
+  - Đa dạng về [[cơ cấu ngành nghề]], có mặt trong mọi thành phần kinh tế.
+  - Hình thành đội ngũ [[công nhân tri thức]]: nắm vững khoa học kỹ thuật, chủ yếu ở ngành mũi nhọn, được đào tạo và rèn luyện trong thực tiễn.
+  - Còn hạn chế về tay nghề, thu nhập, điều kiện lao động; đứng trước nhiều thời cơ và thách thức.
+- Kết luận: GCCN Việt Nam vừa có đặc điểm chung của GCCN thế giới, vừa có đặc điểm riêng do hoàn cảnh lịch sử dân tộc quy định.
+# 2.2/ Nội dung SMLS của GCCN Việt Nam
+- Khái niệm GCCN Việt Nam (như 2.1): lực lượng xã hội to lớn, lao động chân tay và trí óc, làm công hưởng lương trong sản xuất, kinh doanh, dịch vụ công nghiệp hoặc có tính chất công nghiệp.
+- SMLS [[tổng quát]]: [[lãnh đạo nhân dân lao động]] lật đổ chính quyền thực dân, phong kiến, giành độc lập dân tộc, thông qua đội tiên phong là ĐCSVN; sau đó cải tạo xã hội cũ, xây dựng xã hội mới, đi đầu xây dựng CNXH, CNH-HĐH đất nước vì dân giàu, nước mạnh, dân chủ, công bằng, văn minh; là lực lượng nòng cốt trong liên minh công nhân - nông dân - trí thức.
+- Biểu hiện qua các giai đoạn:
+  - Giai đoạn [[lật đổ]] (trước 1945 - 1975): thành lập Đảng 1930, lãnh đạo đấu tranh giành độc lập, thắng lợi Cách mạng Tháng Tám, kháng chiến chống Pháp, chống Mỹ, thống nhất đất nước.
+  - Giai đoạn [[cải tạo xã hội cũ, xây dựng xã hội mới]] (từ 1954 ở miền Bắc, 1975 cả nước; Đổi mới 1986): xây dựng CNXH, bảo vệ Tổ quốc, đi đầu CNH-HĐH.
+- Hiện nay, GCCN Việt Nam [[lãnh đạo, đại diện cho PTSX tiên tiến, tiên phong]]:
+  - Về [[kinh tế]]: đi đầu trong CNH-HĐH gắn với kinh tế tri thức, khoa học công nghệ; tham gia phát triển kinh tế thị trường định hướng XHCN; nâng cao năng suất, chất lượng, sức cạnh tranh; phát huy vai trò trong liên minh với nông dân, trí thức để phát triển nông nghiệp, nông thôn.
+  - Về [[chính trị - xã hội]]: giữ vai trò lãnh đạo thông qua ĐCSVN; giữ vững bản chất GCCN của Đảng, tham gia xây dựng, chỉnh đốn Đảng, hệ thống chính trị, Nhà nước pháp quyền XHCN; củng cố liên minh và đại đoàn kết toàn dân tộc; xây dựng và bảo vệ Tổ quốc.
+  - Về [[văn hóa - tư tưởng]]: xây dựng nền văn hóa tiên tiến, đậm đà bản sắc dân tộc, con người Việt Nam mới; nâng cao ý thức chính trị, đạo đức nghề nghiệp, tác phong công nghiệp; bảo vệ nền tảng tư tưởng (chủ nghĩa Mác - Lênin, tư tưởng Hồ Chí Minh), kiên định độc lập dân tộc gắn liền với CNXH.
+- Kết luận: SMLS của GCCN Việt Nam được cụ thể hóa trên ba lĩnh vực, gắn với Đổi mới, CNH-HĐH, xây dựng và bảo vệ Tổ quốc theo định hướng XHCN.
+# 2.3/ Liên hệ thực tiễn
+- Công nhân trong các khu công nghiệp ở Bắc Ninh, Hải Phòng, Thái Nguyên sản xuất điện tử, cơ khí, ô tô và công nghiệp công nghệ cao; vận hành dây chuyền tự động hóa, tham gia chuyển đổi số; sản phẩm được xuất khẩu.
+- Cơ hội: tiếp cận công nghệ hiện đại, thu nhập tốt hơn. Thách thức: tự động hóa gây nguy cơ mất việc làm với lao động giản đơn, đòi hỏi đào tạo lại, [[học tập suốt đời]].
+- Yêu cầu: nâng cao chuyên môn, kỹ năng nghề, ngoại ngữ, kỹ năng số, tác phong công nghiệp, kỷ luật lao động.
+- Vai trò của [[công đoàn]]: đại diện, bảo vệ quyền và lợi ích hợp pháp của người lao động (thương lượng tập thể, thỏa ước lao động, chăm lo nhà ở, bảo hiểm); tham gia xây dựng pháp luật lao động và quan hệ lao động hài hòa.
+- Nhà nước và doanh nghiệp: hoàn thiện pháp luật lao động, tiền lương, nhà ở công nhân, đào tạo nghề, an toàn vệ sinh lao động.
+# 2.4/ Liên hệ bản thân
+- Sinh viên là lực lượng lao động trí thức tương lai: chủ động học chuyên môn, ngoại ngữ, kỹ năng số; rèn tác phong, kỷ luật, trách nhiệm nghề nghiệp; sẵn sàng đóng góp cho CNH-HĐH; tôn trọng và học hỏi người lao động trực tiếp.
+# 2.5/ Kết luận
+- GCCN Việt Nam có đặc điểm chung và riêng; mang SMLS lãnh đạo cách mạng thông qua ĐCSVN, đi đầu CNH-HĐH, là nòng cốt của liên minh công nhân - nông dân - trí thức.
+- Xây dựng GCCN lớn mạnh cả về [[số lượng và chất lượng]] có ý nghĩa quan trọng với sự nghiệp CNH-HĐH đất nước.
+`});
+
+/* ===== Câu 3 ===== */
+RAW.push({ n: 3, short: 'Thời kỳ quá độ lên CNXH',
+title: 'Lý luận của chủ nghĩa Mác – Lênin về tính tất yếu, đặc điểm của thời kỳ quá độ lên chủ nghĩa xã hội? Đặc điểm và thực chất của thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam?',
+body: `
+# 3.1/ Tính tất yếu của TKQĐ lên CNXH
+- Khái niệm: [[TKQĐ lên CNXH]] là thời kỳ [[cải biến cách mạng]] sâu sắc, [[lâu dài]], từ xã hội cũ sang xã hội XHCN; cải tạo yếu tố xã hội cũ, từng bước xây dựng cơ sở kinh tế, chính trị, văn hóa, xã hội của CNXH. Bắt đầu khi GCCN và nhân dân lao động giành chính quyền, kết thúc khi xây dựng xong những cơ sở để CNXH [[phát triển trên cơ sở của chính nó]].
+- Có [[hai hình thức]] quá độ:
+  - [[Trực tiếp]]: từ những nước đã qua CNTB phát triển lên CNXH.
+  - [[Gián tiếp]]: từ những nước chưa qua CNTB phát triển lên CNXH (bỏ qua chế độ TBCN).
+- Tính tất yếu ([[bốn nguyên nhân]]):
+  - Một là, CNTB và CNXH [[khác nhau về bản chất]] (khác nhau cơ bản về kinh tế, chính trị, văn hóa - tư tưởng, xã hội): CNTB dựa trên chiếm hữu tư nhân TBCN về TLSX, bóc lột lao động làm thuê; CNXH dựa trên công hữu về TLSX chủ yếu, xóa bỏ áp bức, bóc lột, nhân dân lao động làm chủ. Do đó phải có giai đoạn xóa bỏ cái cũ và xây dựng cái mới, khó khăn, phức tạp, lâu dài; nếu [[nóng vội]] sẽ dẫn tới khủng hoảng, thất bại (ví dụ: Việt Nam trước Đổi mới 1986 với mô hình tập trung quan liêu, bao cấp, duy ý chí, nóng vội cải tạo, đưa nền kinh tế vào khủng hoảng).
+  - Hai là, các quan hệ xã hội XHCN [[không tự phát]] hình thành trong lòng CNTB; CNTB chỉ tạo tiền đề, QHSX và quan hệ xã hội mới phải xây dựng tự giác, cần thời gian.
+  - Ba là, cần thời gian xây dựng [[cơ sở vật chất - kỹ thuật]] của CNXH (LLSX hiện đại); nước chưa qua CNTB phát triển càng khó khăn, lâu dài.
+  - Bốn là, xây dựng CNXH là công việc [[mới mẻ, khó khăn, phức tạp]]: GCCN phải học tập, làm quen với việc tổ chức, quản lý xã hội mới; vừa cải tạo xã hội cũ vừa xây dựng xã hội mới.
+- Quan điểm của [[Lênin]]: các dân tộc đi lên CNXH bằng những con đường khác nhau; từ Cách mạng Tháng Mười Nga mở ra xu hướng các nước lạc hậu [[có thể bỏ qua]] hình thái kinh tế - xã hội cao hơn (TBCN) để tiến thẳng lên CNXH, vì CNXH mang giá trị nhân văn, nhân đạo, vì con người, giải phóng và đem lại hạnh phúc cho con người, hướng tới chân, thiện, mỹ.
+# 3.2/ Đặc điểm của TKQĐ lên CNXH (lý luận)
+- Đặc điểm [[bao trùm]]: sự tồn tại [[đan xen]], vừa thống nhất vừa đấu tranh lẫn nhau giữa yếu tố của xã hội cũ và nhân tố mới của CNXH trên các lĩnh vực.
+- Đặc điểm cụ thể:
+  - Về [[kinh tế]]: nền kinh tế nhiều thành phần, nhiều hình thức sở hữu, tổ chức kinh tế và phân phối (phân phối theo lao động là chủ đạo); các thành phần vừa hợp tác vừa cạnh tranh. Ví dụ Việt Nam: kinh tế nhà nước, tập thể, tư nhân, có vốn đầu tư nước ngoài cùng tồn tại trong kinh tế thị trường định hướng XHCN.
+  - Về [[chính trị]]: thiết lập, củng cố nhà nước mang bản chất GCCN; dân chủ với nhân dân, chuyên chính với các phần tử chống phá; đấu tranh giai cấp tiếp diễn với điều kiện, hình thức mới.
+  - Về [[tư tưởng - văn hóa - xã hội]]: tồn tại nhiều hệ tư tưởng, cũ mới đấu tranh; xây dựng văn hóa XHCN kế thừa văn hóa dân tộc và tinh hoa nhân loại; tồn tại nhiều giai cấp, tầng lớp có lợi ích khác nhau, còn khác biệt thành thị - nông thôn, trí óc - chân tay; từng bước thực hiện tiến bộ, công bằng xã hội.
+- Theo giáo trình, thực chất chung của TKQĐ là tiếp tục [[đấu tranh giai cấp]] trong điều kiện mới (GCCN đã nắm chính quyền) và hình thức mới.
+# 3.3/ Đặc điểm và thực chất của TKQĐ ở Việt Nam
+- Khái niệm: TKQĐ ở Việt Nam là quá trình cải biến cách mạng toàn diện, lâu dài từ xã hội cũ lên xã hội XHCN, [[bỏ qua chế độ TBCN]]; bắt đầu từ 1954 ở miền Bắc và 1975 trên cả nước.
+- Đặc điểm cơ bản nhất: quá độ bỏ qua chế độ TBCN, thuận lợi và khó khăn đan xen, thể hiện ở [[ba mặt]]:
+  - Một là, [[xuất phát điểm]]: từ xã hội thuộc địa, nửa phong kiến, nông nghiệp lạc hậu, LLSX trình độ thấp; chiến tranh kéo dài từ thực dân Pháp đến đế quốc Mỹ (bom đạn, chất độc da cam/dioxin) để lại hậu quả nặng nề; tàn dư xã hội cũ, thế lực thù địch chống phá.
+  - Hai là, tác động của [[cách mạng khoa học - công nghệ]] và quốc tế hóa: vừa tạo cơ hội (tiếp thu công nghệ, vốn, quản lý, rút ngắn giai đoạn phát triển), vừa đặt ra thách thức (LLSX và trình độ công nghệ còn thấp, cạnh tranh, chất lượng nhân lực, nguy cơ tụt hậu).
+  - Ba là, [[đặc điểm thời đại]]: thời đại ngày nay vẫn là thời đại quá độ từ CNTB lên CNXH dù Liên Xô và Đông Âu sụp đổ; các nước khác chế độ cùng tồn tại, vừa hợp tác vừa đấu tranh.
+- [[Thực chất]]: bỏ qua chế độ TBCN là bỏ qua việc xác lập [[vị trí thống trị]] của QHSX và kiến trúc thượng tầng TBCN; thiết lập chế độ công hữu, nhà nước XHCN đại biểu lợi ích của nhân dân lao động (công nhân, dân tộc), của dân, do dân, vì dân. Cụ thể bốn nội dung:
+  - Là con đường phát triển [[tất yếu khách quan]] của cách mạng Việt Nam, gắn độc lập dân tộc với CNXH.
+  - Không thiết lập chế độ TBCN thống trị; không có nghĩa xóa bỏ ngay mọi hình thức sở hữu tư nhân, kinh tế thị trường.
+  - [[Tiếp thu, kế thừa]] thành tựu nhân loại dưới CNTB, nhất là khoa học, công nghệ, quản lý.
+  - Là quá trình [[biến đổi về chất]] trên mọi lĩnh vực, lâu dài, khó khăn, phức tạp.
+# 3.4/ Liên hệ thực tiễn
+- Đổi mới 1986: chuyển sang kinh tế thị trường định hướng XHCN, nhiều thành phần kinh tế; kinh tế nhà nước giữ vai trò chủ đạo.
+- Thu hút FDI, tham gia CPTPP, EVFTA, tiếp thu công nghệ và quản trị hiện đại; từ nước thiếu lương thực thành nước xuất khẩu gạo, nông sản, điện tử lớn.
+- Dùng kinh tế thị trường [[không đồng nghĩa]] xác lập chế độ TBCN: Nhà nước XHCN quản lý, điều tiết; gắn tăng trưởng với an sinh, giảm nghèo, tiến bộ và công bằng xã hội.
+- Thách thức: chất lượng nguồn nhân lực, năng lực làm chủ công nghệ, khoảng cách vùng miền, nguy cơ tụt hậu, bẫy thu nhập trung bình.
+# 3.5/ Liên hệ bản thân
+- Sinh viên là nguồn nhân lực chất lượng cao: học chuyên môn, ngoại ngữ, công nghệ; kiên định con đường đi lên CNXH, tránh nóng vội, phiến diện khi đánh giá thành tựu và hạn chế.
+# 3.6/ Kết luận
+- TKQĐ là [[tất yếu khách quan]], đặc điểm nổi bật là đan xen cũ - mới trên mọi lĩnh vực.
+- Ở Việt Nam, quá độ [[bỏ qua chế độ TBCN]] là lựa chọn đúng đắn nhưng lâu dài, khó khăn, phức tạp; cần bước đi phù hợp, vừa phát triển LLSX, vừa xây dựng quan hệ xã hội mới.
+`});
+
+/* ===== Câu 4 ===== */
+RAW.push({ n: 4, short: 'Đặc trưng CNXH và mô hình ở Việt Nam',
+title: 'Lý luận của chủ nghĩa Mác – Lênin về đặc trưng của chủ nghĩa xã hội? Quan điểm của Đảng Cộng sản Việt Nam về mô hình chủ nghĩa xã hội ở Việt Nam?',
+body: `
+# 4.0/ Khái niệm CNXH và mô hình CNXH
+- CNXH được hiểu theo [[bốn nghĩa]]:
+  - Là [[phong trào thực tiễn]]: đấu tranh của nhân dân lao động chống áp bức, bóc lột và bất công xã hội.
+  - Là [[trào lưu tư tưởng, lý luận]]: phản ánh lý tưởng giải phóng con người.
+  - Là một [[khoa học]] (CNXHKH): nghiên cứu những quy luật chính trị - xã hội của quá trình chuyển biến từ CNTB lên CNXH và CNCS.
+  - Là một [[chế độ xã hội]]: giai đoạn thấp của hình thái kinh tế - xã hội CSCN, thay thế chế độ TBCN, có QHSX dựa trên chế độ công hữu về TLSX, không có người bóc lột người.
+- Khi trả lời về đặc trưng của CNXH, cần tập trung vào nghĩa thứ tư: CNXH là một chế độ xã hội.
+- [[Mô hình CNXH ở Việt Nam]] là hệ thống những mục tiêu và đặc trưng cơ bản của xã hội XHCN mà nhân dân Việt Nam xây dựng, thể hiện sự vận dụng và phát triển lý luận Mác - Lênin vào điều kiện cụ thể của Việt Nam; khái quát bằng [[tám đặc trưng]] trong Cương lĩnh năm 2011.
+# 4.1/ Lý luận Mác - Lênin: sáu đặc trưng của CNXH
+- CNXH là [[chế độ xã hội thay thế TBCN]], dựa trên chế độ công hữu về TLSX, là giai đoạn đầu của hình thái kinh tế - xã hội CSCN.
+- CNXH có [[sáu đặc trưng]] cơ bản:
+- Một là, CNXH [[giải phóng]] giai cấp, giải phóng dân tộc, giải phóng xã hội, giải phóng con người, tạo điều kiện để con người phát triển toàn diện:
+  - Đây là mục tiêu và bản chất nhân văn của CNXH, xóa bỏ áp bức, bóc lột, bất công và những cản trở sự phát triển tự do, toàn diện của con người.
+- Hai là, CNXH là xã hội do [[nhân dân lao động làm chủ]]:
+  - Nhân dân lao động là chủ thể của quyền lực xã hội; được tham gia quản lý nhà nước, xã hội và quyết định các vấn đề liên quan đến lợi ích của mình.
+  - Dân chủ vừa là mục tiêu, vừa là động lực của quá trình xây dựng CNXH.
+- Ba là, CNXH có [[nền kinh tế phát triển cao]] dựa trên LLSX hiện đại và chế độ công hữu về TLSX chủ yếu:
+  - LLSX hiện đại là cơ sở vật chất của xã hội mới.
+  - Chế độ công hữu về TLSX chủ yếu là cơ sở kinh tế để từng bước xóa bỏ áp bức, bóc lột; thực hiện nguyên tắc [[phân phối theo lao động]] là cơ bản.
+- Bốn là, CNXH có [[nhà nước kiểu mới]] mang bản chất GCCN, đại biểu cho lợi ích, quyền lực và ý chí của nhân dân lao động:
+  - Tổ chức, quản lý xã hội, bảo đảm quyền làm chủ của nhân dân; thực hiện chức năng xây dựng và bảo vệ xã hội mới.
+- Năm là, CNXH có [[nền văn hóa phát triển cao]], kế thừa và phát huy giá trị văn hóa dân tộc và tinh hoa văn hóa nhân loại:
+  - Nâng cao đời sống tinh thần của nhân dân; xây dựng con người có tri thức, đạo đức, năng lực sáng tạo và trách nhiệm xã hội.
+- Sáu là, CNXH bảo đảm [[bình đẳng, đoàn kết giữa các dân tộc]] và có quan hệ hữu nghị, hợp tác với nhân dân các nước trên thế giới:
+  - Khắc phục áp bức dân tộc; tôn trọng quyền bình đẳng và quyền phát triển của các dân tộc; tăng cường đoàn kết, hợp tác quốc tế.
+# 4.2/ Quan điểm của ĐCSVN: tám đặc trưng của mô hình CNXH
+- CNXH ở Việt Nam cũng được hiểu là chế độ xã hội thay thế TBCN, dựa trên công hữu về TLSX, giai đoạn đầu của CSCN, nhưng được cụ thể hóa trong điều kiện Việt Nam.
+- Cương lĩnh xây dựng đất nước trong TKQĐ lên CNXH ([[bổ sung, phát triển năm 2011]]) xác định xã hội XHCN mà nhân dân Việt Nam xây dựng có [[tám đặc trưng]]:
+- Một là, [[dân giàu, nước mạnh, dân chủ, công bằng, văn minh]]: mục tiêu tổng quát, thống nhất giữa phát triển kinh tế, nâng cao đời sống, phát huy dân chủ và thực hiện công bằng xã hội.
+- Hai là, do [[nhân dân làm chủ]]: nhân dân là chủ thể quyền lực nhà nước và đời sống xã hội; mọi hoạt động của Nhà nước phục vụ lợi ích nhân dân.
+- Ba là, có [[nền kinh tế phát triển cao]] dựa trên LLSX hiện đại và QHSX tiến bộ, phù hợp:
+  - Phát triển LLSX hiện đại gắn với khoa học, công nghệ; xây dựng QHSX phù hợp với trình độ của LLSX; phát triển kinh tế thị trường định hướng XHCN.
+- Bốn là, có [[nền văn hóa tiên tiến, đậm đà bản sắc dân tộc]]:
+  - Kế thừa, phát huy giá trị văn hóa truyền thống; tiếp thu có chọn lọc tinh hoa văn hóa nhân loại; xây dựng môi trường văn hóa lành mạnh.
+- Năm là, [[con người]] có cuộc sống ấm no, tự do, hạnh phúc, có điều kiện phát triển toàn diện: con người vừa là mục tiêu, vừa là chủ thể và động lực của phát triển.
+- Sáu là, các [[dân tộc]] trong cộng đồng Việt Nam bình đẳng, đoàn kết, tôn trọng và giúp nhau cùng phát triển: bảo đảm bình đẳng, thu hẹp khoảng cách phát triển, củng cố đại đoàn kết toàn dân tộc.
+- Bảy là, có [[Nhà nước pháp quyền XHCN]] của nhân dân, do nhân dân, vì nhân dân do ĐCS lãnh đạo: tổ chức và quản lý xã hội bằng Hiến pháp và pháp luật.
+- Tám là, có quan hệ [[hữu nghị và hợp tác]] với các nước trên thế giới: đường lối đối ngoại độc lập, tự chủ, hòa bình, hữu nghị, hợp tác và phát triển; chủ động hội nhập quốc tế.
+- Phân biệt: 6 đặc trưng của CNXH theo chủ nghĩa Mác - Lênin là cơ sở lý luận chung; 8 đặc trưng ở Việt Nam là sự vận dụng, cụ thể hóa vào điều kiện Việt Nam (có thêm mục tiêu tổng quát, vai trò lãnh đạo của Đảng, kinh tế thị trường định hướng XHCN).
+# 4.3/ Liên hệ thực tiễn
+- Đặc trưng về [[kinh tế]]: phát triển khoa học, công nghệ và chuyển đổi số (chính phủ số, thanh toán không dùng tiền mặt, công nghiệp bán dẫn, khởi nghiệp sáng tạo) để nâng cao năng suất và sức cạnh tranh; phát triển kinh tế thị trường định hướng XHCN với nhiều thành phần kinh tế.
+- Đặc trưng về [[con người]]: bảo hiểm y tế toàn dân, chính sách giáo dục (miễn, giảm học phí, hỗ trợ học sinh khó khăn), chương trình giảm nghèo bền vững, nhà ở xã hội; tỷ lệ hộ nghèo giảm mạnh qua các thập kỷ Đổi mới.
+- Đặc trưng về [[văn hóa]]: bảo tồn di sản (Quần thể danh thắng Tràng An, Nhã nhạc cung đình Huế, Không gian văn hóa cồng chiêng Tây Nguyên, Dân ca quan họ Bắc Ninh) gắn phát triển du lịch văn hóa.
+- Đặc trưng về [[dân tộc]]: chính sách hỗ trợ đồng bào dân tộc thiểu số (đầu tư hạ tầng, trường dân tộc nội trú, hỗ trợ sinh kế) vì bình đẳng và thu hẹp khoảng cách phát triển.
+- Đặc trưng về [[đối ngoại]]: hội nhập quốc tế (tham gia ASEAN, WTO, các hiệp định thương mại tự do, quan hệ đối tác chiến lược toàn diện với nhiều nước), thực hiện đối ngoại độc lập, tự chủ.
+- Còn thách thức: khoảng cách giàu nghèo, chênh lệch vùng miền, tham nhũng, lãng phí, tác động môi trường; cần thực hiện đồng bộ các đặc trưng.
+# 4.4/ Liên hệ bản thân
+- Liên hệ bản thân: sinh viên học tập, rèn luyện đạo đức, chấp hành pháp luật, tham gia hoạt động tình nguyện, góp phần xây dựng xã hội dân giàu, nước mạnh, dân chủ, công bằng, văn minh.
+# 4.5/ Kết luận
+- CNXH theo chủ nghĩa Mác - Lênin có [[sáu đặc trưng]], thể hiện bản chất và mục tiêu của chế độ mới trên mọi lĩnh vực, trong đó [[giải phóng và phát triển toàn diện con người]] là mục tiêu xuyên suốt.
+- Tám đặc trưng của mô hình CNXH ở Việt Nam là sự [[vận dụng và phát triển sáng tạo]] lý luận Mác - Lênin vào điều kiện Việt Nam; là hệ thống mục tiêu, định hướng cơ bản mà Việt Nam từng bước hiện thực hóa trong quá trình xây dựng CNXH.
+`});
+
+/* ===== Câu 5 ===== */
+RAW.push({ n: 5, short: 'Dân chủ XHCN và Nhà nước pháp quyền',
+title: 'Lý luận của chủ nghĩa Mác – Lênin về bản chất của nền dân chủ xã hội chủ nghĩa? Đặc điểm của nhà nước pháp quyền xã hội chủ nghĩa ở Việt Nam?',
+body: `
+# 5.1/ Dân chủ, dân chủ XHCN và bản chất dân chủ XHCN
+- [[Dân chủ]] là gì? Nghĩa gốc: Demoskratos, quyền lực thuộc về nhân dân.
+- Theo chủ nghĩa Mác - Lênin, dân chủ có ba nội dung: quyền lực thuộc về nhân dân; một hình thức, hình thái nhà nước (chính thể dân chủ); một nguyên tắc trong quản lý xã hội.
+- [[Dân chủ XHCN]] là nền dân chủ [[cao hơn về chất]] so với các nền dân chủ trước đó, trong đó mọi quyền lực thuộc về nhân dân, dân là chủ và dân làm chủ; dân chủ và pháp luật nằm trong sự thống nhất biện chứng; được thực hiện bằng Nhà nước pháp quyền XHCN, dưới sự lãnh đạo của ĐCS.
+- Dân chủ XHCN được phôi thai từ Công xã Pari 1871 và chính thức được xác lập sau Cách mạng Tháng Mười Nga 1917 với sự ra đời của nhà nước XHCN đầu tiên.
+- Bản chất: nền dân chủ XHCN mang bản chất [[GCCN]], có tính [[nhân dân rộng rãi]] và tính [[dân tộc sâu sắc]], được thực hiện dưới sự lãnh đạo của ĐCS; là nền dân chủ cho đa số nhân dân. Thể hiện trên [[ba phương diện]]:
+- Bản chất [[chính trị]]:
+  - Mọi quyền lực thuộc về nhân dân lao động; thực hiện dưới sự lãnh đạo của ĐCS.
+  - Nhân dân tham gia quản lý nhà nước, xã hội thông qua dân chủ [[trực tiếp]] và dân chủ [[đại diện]] (gián tiếp).
+  - Dân chủ gắn liền với pháp luật, kỷ luật và trách nhiệm xã hội.
+- Bản chất [[kinh tế]]:
+  - Dựa trên chế độ [[công hữu]] về những TLSX chủ yếu.
+  - Bảo đảm quyền làm chủ của nhân dân đối với quá trình sản xuất, quản lý, phân phối; thực hiện phân phối theo lao động là chủ yếu.
+  - Lấy phát triển sản xuất, nâng cao đời sống vật chất của nhân dân làm cơ sở bảo đảm quyền làm chủ.
+- Bản chất [[tư tưởng - văn hóa - xã hội]]:
+  - Lấy hệ tư tưởng của GCCN, chủ nghĩa Mác - Lênin, làm nền tảng tư tưởng.
+  - Kế thừa giá trị văn hóa truyền thống và tinh hoa văn hóa nhân loại; bảo đảm quyền hưởng thụ và sáng tạo văn hóa của nhân dân.
+  - Thực hiện bình đẳng, tiến bộ, công bằng xã hội, tạo điều kiện để con người phát triển toàn diện; kết hợp hài hòa lợi ích cá nhân, tập thể và xã hội.
+- Quan hệ dân chủ XHCN - nhà nước XHCN: dân chủ XHCN là [[cơ sở, nền tảng]] để xây dựng và hoạt động của nhà nước XHCN; nhà nước XHCN là [[công cụ quan trọng]] để thực hiện nền dân chủ XHCN.
+# 5.2/ Đặc điểm của Nhà nước pháp quyền XHCN ở Việt Nam
+- Khái niệm: [[Nhà nước pháp quyền XHCN Việt Nam]] là Nhà nước của nhân dân, do nhân dân, vì nhân dân, do ĐCSVN lãnh đạo; tổ chức, hoạt động trên cơ sở Hiến pháp và pháp luật; tôn trọng, công nhận, bảo vệ và bảo đảm quyền con người, quyền công dân.
+- Quan niệm của Việt Nam: nhà nước pháp quyền không phải một kiểu nhà nước mới mà là một [[hình thức tổ chức nhà nước]]: mọi công dân được giáo dục, hiểu biết và tuân thủ pháp luật; pháp luật nghiêm minh; các cơ quan nhà nước kiểm soát lẫn nhau; tất cả vì phục vụ nhân dân.
+- Có [[sáu đặc điểm]]:
+- Thứ nhất, Nhà nước [[của nhân dân, do nhân dân, vì nhân dân]]:
+  - Tất cả quyền lực nhà nước thuộc về nhân dân; nhân dân là chủ thể; Nhà nước tổ chức và hoạt động để phục vụ lợi ích của nhân dân.
+- Thứ hai, tổ chức và hoạt động trên cơ sở [[Hiến pháp và pháp luật]]:
+  - Hiến pháp và pháp luật là cơ sở tổ chức, hoạt động của Nhà nước và quản lý xã hội; Hiến pháp có hiệu lực pháp lý cao nhất; mọi tổ chức, cá nhân đều phải tuân thủ.
+- Thứ ba, quyền lực nhà nước là [[thống nhất]], có sự [[phân công, phối hợp và kiểm soát]]:
+  - Phân công giữa các cơ quan thực hiện quyền lập pháp, hành pháp, tư pháp; bảo đảm thống nhất quyền lực; kiểm soát việc thực thi quyền lực, hạn chế lạm quyền.
+- Thứ tư, Nhà nước do [[ĐCSVN lãnh đạo]] và chịu sự [[giám sát của nhân dân]]:
+  - Sự lãnh đạo của Đảng bảo đảm định hướng chính trị; nhân dân giám sát qua các hình thức, cơ chế phù hợp; Nhà nước chịu trách nhiệm trước nhân dân.
+- Thứ năm, Nhà nước tôn trọng, công nhận, bảo vệ và bảo đảm [[quyền con người, quyền công dân]]:
+  - Quan hệ Nhà nước - công dân dựa trên pháp luật; quyền công dân gắn với nghĩa vụ công dân; con người là chủ thể, là trung tâm của phát triển.
+- Thứ sáu, tổ chức và hoạt động theo nguyên tắc [[tập trung dân chủ]]:
+  - Bảo đảm quản lý thống nhất; phân công, phân cấp phù hợp; phát huy tính chủ động, trách nhiệm của cơ quan và địa phương; đồng thời giữ kỷ luật, kỷ cương.
+# 5.3/ Liên hệ thực tiễn
+- Thực hiện dân chủ [[trực tiếp]]: bầu cử đại biểu Quốc hội và Hội đồng nhân dân; góp ý dự thảo luật, dự thảo Hiến pháp (Hiến pháp năm 2013 được lấy ý kiến rộng rãi của nhân dân); thực hiện Quy chế dân chủ ở cơ sở ("dân biết, dân bàn, dân làm, dân kiểm tra"); khiếu nại, tố cáo theo pháp luật.
+- Dân chủ [[đại diện]]: Quốc hội, Hội đồng nhân dân là cơ quan đại diện cho ý chí, nguyện vọng của nhân dân.
+- Cải cách hành chính, công khai thủ tục hành chính và cung cấp dịch vụ công trực tuyến (cổng dịch vụ công quốc gia, cấp căn cước công dân, đăng ký kinh doanh trực tuyến) nâng cao tính minh bạch, thuận lợi cho người dân.
+- Phòng, chống tham nhũng, lãng phí, tiêu cực gắn với yêu cầu [[kiểm soát quyền lực]] nhà nước; xử lý nghiêm cán bộ vi phạm, kể cả cán bộ cấp cao.
+- Còn hạn chế: tình trạng tham nhũng, quan liêu, nhũng nhiễu, một số nơi dân chủ còn hình thức; các thế lực thù địch lợi dụng "dân chủ", "nhân quyền" để chống phá, nên cần đồng thời bảo đảm dân chủ gắn với kỷ cương, pháp luật.
+# 5.4/ Liên hệ bản thân
+- Liên hệ bản thân: chủ động tìm hiểu pháp luật; thực hiện quyền và nghĩa vụ công dân (đi bầu cử khi đủ tuổi, góp ý chính sách, phản ánh qua kênh chính thống); chấp hành pháp luật; tham gia đoàn, hội ở trường; tỉnh táo kiểm chứng thông tin trên mạng xã hội.
+# 5.5/ Kết luận
+- Bản chất của dân chủ XHCN là bảo đảm [[quyền lực thuộc về nhân dân]], thống nhất quyền làm chủ về chính trị với các điều kiện kinh tế, văn hóa, xã hội để thực hiện quyền làm chủ đó.
+- Nhà nước pháp quyền XHCN Việt Nam là hình thức tổ chức quyền lực nhà nước nhằm bảo đảm quyền làm chủ của nhân dân, quản lý xã hội bằng [[Hiến pháp và pháp luật]], đồng thời bảo đảm sự kiểm soát và giám sát trong thực hiện quyền lực.
+- Xây dựng dân chủ XHCN và Nhà nước pháp quyền XHCN là [[mục tiêu và động lực]] của sự nghiệp xây dựng CNXH ở Việt Nam.
+`});
+
+/* ===== Câu 6 ===== */
+RAW.push({ n: 6, short: 'Liên minh giai cấp, tầng lớp',
+title: 'Lý luận của chủ nghĩa Mác - Lênin về tính tất yếu của liên minh giai cấp, tầng lớp trong thời kỳ quá độ lên chủ nghĩa xã hội? Nội dung của liên minh giai cấp, tầng lớp trong thời kỳ quá độ lên chủ nghĩa xã hội ở Việt Nam?',
+body: `
+# 6.1/ Khái niệm và tính tất yếu của liên minh
+- [[Liên minh giai cấp, tầng lớp]] trong TKQĐ lên CNXH là sự [[liên kết, hợp tác, hỗ trợ, giúp đỡ lẫn nhau]] giữa các giai cấp, tầng lớp xã hội có lợi ích căn bản phù hợp với nhau, dưới sự lãnh đạo của GCCN thông qua ĐCS, nhằm thực hiện những lợi ích chung và xây dựng thành công CNXH.
+- Nòng cốt của khối liên minh là [[GCCN, giai cấp nông dân và đội ngũ trí thức]].
+- Liên minh giai cấp, tầng lớp ở Việt Nam là sự liên kết, hợp tác giữa GCCN, giai cấp nông dân, đội ngũ trí thức và các lực lượng xã hội khác dưới sự lãnh đạo của ĐCSVN, nhằm thực hiện lợi ích chính đáng của các chủ thể và mục tiêu xây dựng, bảo vệ Tổ quốc XHCN. Liên minh công nhân - nông dân - trí thức là [[nền tảng của khối đại đoàn kết toàn dân tộc]].
+- Tính tất yếu xét dưới [[hai góc độ]]: chính trị - xã hội và kinh tế.
+- Xét từ góc độ [[chính trị - xã hội]]:
+  - Trong xã hội có giai cấp, mỗi giai cấp, tầng lớp có vị trí, vai trò, lợi ích khác nhau.
+  - GCCN muốn thực hiện thắng lợi SMLS không thể đơn độc mà phải tập hợp, đoàn kết, liên minh với giai cấp nông dân và các tầng lớp lao động khác, đặc biệt là đội ngũ trí thức.
+  - Liên minh tạo sức mạnh tổng hợp để giành, giữ chính quyền và tổ chức xây dựng xã hội mới.
+  - Trong TKQĐ, liên minh công nhân - nông dân - trí thức là [[nền tảng chính trị - xã hội]] quan trọng của nhà nước XHCN; các lực lượng này có lợi ích căn bản phù hợp trong xây dựng CNXH.
+- Xét từ góc độ [[kinh tế]]:
+  - Sự phát triển của LLSX làm tăng phân công và hợp tác lao động xã hội; công nghiệp, nông nghiệp, dịch vụ, khoa học và công nghệ có quan hệ chặt chẽ với nhau.
+  - GCCN giữ vai trò quan trọng trong sản xuất công nghiệp; nông dân trong sản xuất nông nghiệp; trí thức trong sáng tạo và ứng dụng tri thức, khoa học, công nghệ.
+  - Liên minh giúp phát huy thế mạnh của từng lực lượng, đáp ứng nhu cầu và lợi ích của nhau; liên minh kinh tế là cơ sở vật chất để củng cố liên minh chính trị - xã hội.
+# 6.2/ Nội dung liên minh ở Việt Nam
+- Khái quát qua [[cơ cấu xã hội - giai cấp]] ở Việt Nam: gồm GCCN, giai cấp nông dân, đội ngũ trí thức, đội ngũ doanh nhân và các tầng lớp khác (tiểu thương, lao động tự do...). Các giai cấp, tầng lớp có quan hệ hợp tác, đoàn kết, bình đẳng, đồng thời có khác biệt lợi ích cần giải quyết hài hòa; GCCN, nông dân, trí thức là lực lượng nòng cốt, GCCN giữ vai trò lãnh đạo thông qua ĐCSVN.
+- Muốn huy động [[sức mạnh tổng hợp]] trong quá trình quá độ và xây dựng CNXH, cần thực hiện tốt liên minh.
+- Liên minh được thực hiện toàn diện trên [[ba lĩnh vực]]:
+- Nội dung [[kinh tế]] (cơ bản, có ý nghĩa quyết định đối với sự bền vững của khối liên minh):
+  - Liên kết phát triển công nghiệp, nông nghiệp, dịch vụ với khoa học và công nghệ; xác định đúng tiềm năng, nhu cầu, lợi ích của các giai cấp, tầng lớp.
+  - Đẩy mạnh CNH-HĐH, đặc biệt CNH-HĐH nông nghiệp, nông thôn.
+  - Xây dựng các hình thức hợp tác, liên kết sản xuất phù hợp giữa công nhân, nông dân, trí thức và các lực lượng kinh tế khác.
+  - Phát triển kinh tế thị trường định hướng XHCN, giải quyết hài hòa lợi ích các chủ thể; nâng cao năng suất lao động và đời sống nhân dân.
+- Nội dung [[chính trị]]:
+  - Giữ vững lập trường chính trị của GCCN và vai trò lãnh đạo của ĐCSVN.
+  - Củng cố liên minh công nhân - nông dân - trí thức và khối đại đoàn kết toàn dân tộc.
+  - Xây dựng nền dân chủ XHCN và Nhà nước pháp quyền XHCN; phát huy quyền làm chủ và sự tham gia của nhân dân vào quản lý nhà nước, xã hội.
+  - Bảo vệ độc lập dân tộc và chế độ XHCN.
+- Nội dung [[văn hóa - xã hội]]:
+  - Xây dựng nền văn hóa Việt Nam tiên tiến, đậm đà bản sắc dân tộc.
+  - Nâng cao dân trí, đào tạo nguồn nhân lực, bồi dưỡng nhân tài.
+  - Thực hiện tiến bộ, công bằng xã hội, bảo đảm an sinh xã hội; giảm nghèo, thu hẹp khoảng cách phát triển giữa các vùng, nhóm xã hội.
+  - Nâng cao đời sống vật chất, tinh thần của công nhân, nông dân, trí thức và các tầng lớp nhân dân.
+# 6.3/ Liên hệ thực tiễn
+- Ví dụ liên minh trong [[phát triển nông nghiệp công nghệ cao]] (như mô hình sản xuất lúa, rau, trái cây, cà phê, thủy sản theo chuỗi liên kết có ứng dụng công nghệ):
+  - [[Công nhân]]: chế tạo máy móc, thiết bị (máy bay không người lái phun thuốc, hệ thống tưới tiết kiệm, nhà màng), chế biến, bảo quản nông sản.
+  - [[Nông dân]]: trực tiếp tổ chức sản xuất trên đồng ruộng, trong hợp tác xã, theo quy trình tiêu chuẩn.
+  - [[Trí thức]]: nghiên cứu giống cây trồng, vật nuôi, kỹ thuật canh tác, ứng dụng công nghệ, chuyển giao tiến bộ khoa học (viện, trường, cán bộ khuyến nông).
+  - [[Doanh nghiệp]]: hỗ trợ vốn, tổ chức sản xuất, bao tiêu và tiêu thụ sản phẩm, xuất khẩu.
+  - [[Nhà nước]]: tạo môi trường pháp lý, chính sách (tín dụng, đất đai, bảo hiểm nông nghiệp), kết cấu hạ tầng (giao thông, thủy lợi, điện, internet).
+  - Kết quả: tăng năng suất, chất lượng sản phẩm, thu nhập của người lao động, đồng thời giảm lệ thuộc vào thời tiết và thị trường.
+- Chương trình mục tiêu quốc gia xây dựng [[nông thôn mới]], chuyển đổi số nông nghiệp, xây dựng khu công nghiệp ở vùng nông thôn tạo việc làm cho lao động nông thôn: thể hiện liên minh kinh tế - xã hội.
+- Hạn chế: liên kết còn lỏng lẻo, nông dân dễ bị thiệt khi giá cả biến động, trí thức chưa gắn bó đủ với sản xuất; cần chính sách tốt hơn để bảo đảm hài hòa lợi ích.
+# 6.4/ Liên hệ bản thân
+- Liên hệ bản thân: sinh viên (tương lai là trí thức) cần gắn kiến thức với thực tiễn sản xuất, tham gia hoạt động tình nguyện, nghiên cứu khoa học, "Mùa hè xanh" hỗ trợ nông thôn, giữ gìn khối đại đoàn kết toàn dân tộc.
+# 6.5/ Kết luận
+- Liên minh giai cấp, tầng lớp là [[yêu cầu tất yếu khách quan]], cả về chính trị - xã hội và kinh tế; là cơ sở để phát huy sức mạnh tổng hợp của các lực lượng xã hội dưới sự lãnh đạo của GCCN thông qua ĐCS.
+- Ở Việt Nam, liên minh công nhân - nông dân - trí thức được thực hiện toàn diện trên [[ba lĩnh vực: kinh tế, chính trị, văn hóa - xã hội]], trong đó liên minh về kinh tế là cơ sở quan trọng để củng cố các nội dung còn lại.
+`});
+
+/* ===== Câu 7 ===== */
+RAW.push({ n: 7, short: 'Cương lĩnh dân tộc và chính sách dân tộc',
+title: 'Nội dung Cương lĩnh dân tộc của chủ nghĩa Mác-Lênin? Đặc điểm dân tộc Việt Nam và chính sách dân tộc của nhà nước Việt Nam hiện nay?',
+body: `
+# 7.1/ Khái niệm dân tộc, cơ sở và nội dung Cương lĩnh dân tộc
+- [[Dân tộc]] được hiểu theo hai nghĩa:
+  - Nghĩa rộng - [[quốc gia dân tộc]] (nation): cộng đồng người ổn định hợp thành nhân dân một nước, có chung lãnh thổ, đời sống kinh tế, ngôn ngữ giao tiếp chung, đặc điểm văn hóa, tâm lý và chịu sự quản lý của một nhà nước. Ví dụ: dân tộc Việt Nam.
+  - Nghĩa hẹp - [[tộc người]] (ethnic group): cộng đồng người hình thành lâu dài trong lịch sử, có chung [[ngôn ngữ, văn hóa]] và [[ý thức tự giác tộc người]] (tiêu chí đặc biệt quan trọng để phân biệt các tộc người). Ví dụ: Kinh, Tày, Thái, Mông.
+- [[Cương lĩnh dân tộc]] của chủ nghĩa Mác - Lênin là hệ thống quan điểm, nguyên tắc cơ bản do V.I. Lênin xây dựng trên cơ sở tư tưởng của C. Mác và Ph. Ăngghen để giải quyết vấn đề dân tộc.
+- Cơ sở xây dựng Cương lĩnh:
+  - [[Cơ sở lý luận]]: quan điểm của C. Mác và Ph. Ăngghen: áp bức dân tộc gắn với áp bức giai cấp, xóa bỏ áp bức giai cấp thì sẽ xóa bỏ áp bức dân tộc; hai xu hướng khách quan trong sự phát triển quan hệ dân tộc là xu hướng [[phân lập]] (muốn tách ra thành quốc gia độc lập) và xu hướng [[liên hiệp]] (muốn liên kết lại).
+  - [[Cơ sở thực tiễn]]: bước sang thế kỷ XX, chủ nghĩa đế quốc đẩy mạnh áp bức dân tộc thuộc địa; phong trào dân tộc ở nước Nga đa dân tộc và phong trào giải phóng dân tộc ở các thuộc địa phát triển mạnh; cách mạng Tháng Mười Nga 1917 đặt ra yêu cầu giải quyết vấn đề dân tộc trong thực tiễn.
+- Nội dung Cương lĩnh dân tộc:
+- Gồm [[ba nội dung]] cơ bản:
+- Một là, các dân tộc [[hoàn toàn bình đẳng]]:
+  - Mọi dân tộc, lớn hay nhỏ, trình độ cao hay thấp, đều có quyền và nghĩa vụ ngang nhau trên mọi lĩnh vực; không dân tộc nào được hưởng đặc quyền, đặc lợi hay áp bức, bóc lột dân tộc khác.
+  - Bình đẳng phải được bảo đảm cả về pháp lý và trong thực tế; phải xóa bỏ áp bức giai cấp để xóa bỏ áp bức dân tộc; chống phân biệt chủng tộc, chủ nghĩa dân tộc cực đoan.
+  - Là cơ sở để thực hiện quyền dân tộc tự quyết và xây dựng quan hệ hữu nghị, đoàn kết giữa các dân tộc.
+- Hai là, các dân tộc được quyền [[tự quyết]]:
+  - Quyền tự quyết định vận mệnh, lựa chọn chế độ chính trị và con đường phát triển của dân tộc mình.
+  - Gồm quyền tự do phân lập thành quốc gia độc lập và quyền tự nguyện liên hiệp với dân tộc khác trên cơ sở bình đẳng.
+  - Phải xuất phát từ điều kiện lịch sử cụ thể và lợi ích chính đáng của nhân dân lao động; cần phân biệt với việc lợi dụng vấn đề dân tộc để chia rẽ cộng đồng hay can thiệp nội bộ nước khác; không đồng nhất với "quyền" ly khai của các dân tộc thiểu số trong một quốc gia đa tộc người.
+- Ba là, [[liên hiệp công nhân tất cả các dân tộc]]:
+  - Thể hiện bản chất quốc tế của GCCN; phản ánh sự thống nhất giữa giải phóng dân tộc và giải phóng giai cấp, giữa chủ nghĩa yêu nước và chủ nghĩa quốc tế chân chính.
+  - Tạo sức mạnh đoàn kết chống áp bức dân tộc và áp bức giai cấp; là điều kiện bảo đảm thực hiện quyền bình đẳng và tự quyết.
+- Mối quan hệ: [[bình đẳng]] là cơ sở, [[tự quyết]] là quyền cơ bản, [[liên hiệp công nhân các dân tộc]] là điều kiện bảo đảm thực hiện các quyền đó.
+# 7.2/ Dân tộc Việt Nam và đặc điểm
+- [[Dân tộc Việt Nam]]: theo nghĩa quốc gia - dân tộc, là cộng đồng quốc gia thống nhất gồm 54 dân tộc cùng sinh sống trên lãnh thổ Việt Nam, có lịch sử dựng nước, giữ nước lâu đời, gắn bó về kinh tế, chính trị, văn hóa; theo nghĩa tộc người, gồm dân tộc Kinh và 53 dân tộc thiểu số, mỗi dân tộc có đặc điểm văn hóa và ý thức tự giác tộc người riêng.
+- Việt Nam là quốc gia thống nhất gồm [[54 dân tộc]], có [[sáu đặc điểm]] cơ bản:
+- Thứ nhất, có sự [[chênh lệch về dân số]] giữa các dân tộc: dân tộc Kinh chiếm đa số (khoảng 85%), 53 dân tộc thiểu số; quy mô dân số giữa các dân tộc thiểu số cũng rất khác nhau, có dân tộc rất ít người; đòi hỏi chính sách phù hợp với từng dân tộc.
+- Thứ hai, các dân tộc cư trú [[xen kẽ]]: không có lãnh thổ tách biệt tuyệt đối; thuận lợi cho giao lưu, đoàn kết, nhưng cũng đặt ra yêu cầu giải quyết tốt các quan hệ dân tộc.
+- Thứ ba, các dân tộc thiểu số phân bố chủ yếu ở [[địa bàn chiến lược]]: miền núi, biên giới, vùng sâu, vùng xa; quan trọng về kinh tế, tài nguyên, môi trường, quốc phòng, an ninh, giao lưu quốc tế; phát triển vùng này gắn với bảo vệ chủ quyền quốc gia.
+- Thứ tư, các dân tộc có [[trình độ phát triển không đều]]: khác biệt về kinh tế, hạ tầng, giáo dục, y tế, khả năng tiếp cận nguồn lực; một số vùng còn nhiều khó khăn; cần chính sách hỗ trợ để thu hẹp khoảng cách.
+- Thứ năm, có [[truyền thống đoàn kết gắn bó]] lâu đời trong cộng đồng quốc gia - dân tộc thống nhất: cùng dựng nước và giữ nước; đoàn kết là truyền thống quý báu, nguồn sức mạnh trong lịch sử.
+- Thứ sáu, mỗi dân tộc có [[bản sắc văn hóa riêng]] (ngôn ngữ, trang phục, lễ hội, phong tục, giá trị tinh thần), góp phần tạo nên sự phong phú, đa dạng của nền văn hóa Việt Nam thống nhất; cần bảo tồn và phát huy.
+# 7.3/ Chính sách dân tộc của Nhà nước Việt Nam
+- [[Chính sách dân tộc]] của Việt Nam là hệ thống quan điểm, chủ trương, chính sách, pháp luật nhằm giải quyết quan hệ dân tộc, bảo đảm bình đẳng, đoàn kết, tôn trọng, giúp nhau cùng phát triển giữa các dân tộc trong cộng đồng quốc gia thống nhất.
+- Quan điểm chung của Đảng:
+  - Vấn đề dân tộc và đoàn kết dân tộc có [[vị trí chiến lược]], cơ bản, lâu dài.
+  - Các dân tộc [[bình đẳng, đoàn kết, tôn trọng, giúp nhau cùng phát triển]]; kiên quyết đấu tranh với mọi âm mưu chia rẽ dân tộc.
+  - Phát triển toàn diện, ưu tiên đầu tư cho vùng dân tộc thiểu số và miền núi; công tác dân tộc là trách nhiệm của toàn Đảng, toàn dân, toàn quân và cả hệ thống chính trị.
+- Nội dung chính sách trên [[bốn lĩnh vực]] (chính trị, kinh tế, văn hóa - xã hội, quốc phòng - an ninh):
+- Về [[chính trị]]:
+  - Bảo đảm quyền bình đẳng giữa các dân tộc; phát huy quyền làm chủ, sự tham gia của đồng bào vào quản lý nhà nước, xã hội; xây dựng đội ngũ cán bộ người dân tộc thiểu số; củng cố khối đại đoàn kết toàn dân tộc.
+- Về [[kinh tế]]:
+  - Phát huy tiềm năng, thế mạnh từng vùng, từng dân tộc; phát triển sản xuất, kết cấu hạ tầng, tạo việc làm; giảm nghèo, nâng cao thu nhập, từng bước thu hẹp khoảng cách phát triển.
+- Về [[văn hóa - xã hội]]:
+  - Bảo tồn, phát huy bản sắc văn hóa, tiếng nói, chữ viết của các dân tộc; tăng cường giao lưu văn hóa; phát huy giá trị tốt đẹp, khắc phục phong tục, tập quán lạc hậu; mở rộng giao lưu văn hóa với bên ngoài.
+  - Về xã hội: nâng cao chất lượng giáo dục, y tế, chăm sóc sức khỏe; bảo đảm an sinh xã hội và khả năng tiếp cận dịch vụ cơ bản; cải thiện đời sống vật chất, tinh thần của đồng bào; phát huy vai trò hệ thống chính trị cơ sở.
+- Về [[quốc phòng - an ninh]]:
+  - Củng cố quốc phòng, an ninh ở địa bàn chiến lược; phát huy vai trò của đồng bào trong bảo vệ biên giới, chủ quyền; giải quyết vấn đề dân tộc trên cơ sở pháp luật; chống "diễn biến hòa bình", chia rẽ dân tộc.
+# 7.4/ Liên hệ thực tiễn
+- Sự đa dạng văn hóa: Không gian văn hóa [[cồng chiêng Tây Nguyên]] (được UNESCO ghi danh là kiệt tác di sản phi vật thể và truyền khẩu của nhân loại), lễ hội Gầu Tào của người Mông, hát then của người Tày, Nùng, Thái là những ví dụ về đa dạng văn hóa trong thống nhất.
+- Chính sách cụ thể:
+  - [[Chương trình mục tiêu quốc gia]] phát triển kinh tế - xã hội vùng đồng bào dân tộc thiểu số và miền núi giai đoạn 2021 - 2030.
+  - Đầu tư đường giao thông, điện, trường học, trạm y tế, nước sinh hoạt ở địa bàn khó khăn; hỗ trợ đất ở, nhà ở, đất sản xuất, sinh kế.
+  - Hệ thống trường phổ thông dân tộc nội trú, bán trú; chính sách cử tuyển, hỗ trợ học sinh dân tộc thiểu số đi học và đào tạo nghề; bảo hiểm y tế cho đồng bào.
+- Ý nghĩa: hỗ trợ phát triển phải gắn với phát huy [[nội lực]] của đồng bào, đồng thời bảo tồn bản sắc văn hóa; tránh "phát triển" làm mai một văn hóa hoặc tạo tâm lý ỷ lại.
+- Thách thức: khoảng cách phát triển còn lớn; các thế lực thù địch lợi dụng vấn đề dân tộc, tôn giáo để chia rẽ, kích động; cần giữ vững khối đại đoàn kết toàn dân tộc.
+# 7.5/ Liên hệ bản thân
+- Liên hệ bản thân: tôn trọng sự khác biệt văn hóa, không kỳ thị hay định kiến dân tộc; tích cực giao lưu, học hỏi; tham gia hoạt động tình nguyện hỗ trợ vùng khó khăn; cảnh giác với thông tin xuyên tạc về vấn đề dân tộc.
+# 7.6/ Kết luận
+- Cương lĩnh dân tộc của chủ nghĩa Mác - Lênin (bình đẳng, tự quyết, liên hiệp công nhân các dân tộc) là [[cơ sở lý luận]] giải quyết vấn đề dân tộc, hướng tới xóa bỏ áp bức dân tộc, thực hiện bình đẳng, tăng cường đoàn kết.
+- Đặc điểm dân tộc Việt Nam vừa tạo thuận lợi cho đoàn kết, giao lưu, vừa đặt ra yêu cầu bảo đảm [[bình đẳng thực chất]], thu hẹp chênh lệch phát triển, bảo tồn bản sắc văn hóa.
+- Chính sách dân tộc của Việt Nam mang tính [[toàn diện]] trên các lĩnh vực chính trị, kinh tế, văn hóa, xã hội, quốc phòng - an ninh, nhằm phát huy tiềm năng của các dân tộc và củng cố khối đại đoàn kết toàn dân tộc.
+`});
+
+/* ===== Câu 8 ===== */
+RAW.push({ n: 8, short: 'Tôn giáo: nguyên tắc và chính sách',
+title: 'Nguyên tắc giải quyết vấn đề tôn giáo của chủ nghĩa Mác - Lênin trong thời kỳ quá độ lên chủ nghĩa xã hội? Đặc điểm tôn giáo ở Việt Nam và chính sách tôn giáo của nhà nước Việt Nam hiện nay?',
+body: `
+# 8.1/ Nguyên tắc giải quyết vấn đề tôn giáo của chủ nghĩa Mác - Lênin
+- [[Tôn giáo là gì]]: theo chủ nghĩa Mác - Lênin, tôn giáo là một hình thái [[ý thức xã hội]] phản ánh hư ảo hiện thực khách quan, qua đó sức mạnh của tự nhiên và xã hội trở thành sức mạnh siêu nhiên chi phối đời sống con người; đồng thời là một hiện tượng xã hội - văn hóa, có niềm tin, giáo lý, lễ nghi và tổ chức. (Ph. Ăngghen: tôn giáo chẳng qua là sự phản ánh hư ảo vào đầu óc con người của những lực lượng bên ngoài chi phối cuộc sống hằng ngày của họ.)
+- Trong TKQĐ lên CNXH, tôn giáo vẫn tồn tại do [[năm nguyên nhân]], nên cần giải quyết vấn đề tôn giáo dựa trên bốn nguyên tắc:
+  - [[Kinh tế]]: nền kinh tế nhiều thành phần theo cơ chế thị trường, phân hóa giàu nghèo, bất bình đẳng, yếu tố ngẫu nhiên, may rủi khiến con người có tâm lý nhờ cậy lực lượng siêu nhiên.
+  - [[Chính trị - xã hội]]: đấu tranh giai cấp, xung đột sắc tộc, tôn giáo, chiến tranh, khủng bố trên thế giới; nhiều lực lượng lợi dụng tôn giáo; nỗi lo về chiến tranh, đói nghèo, bệnh tật; tôn giáo có khả năng thích nghi, "đồng hành cùng dân tộc".
+  - [[Văn hóa]]: sinh hoạt tín ngưỡng, tôn giáo đáp ứng nhu cầu tinh thần, giáo dục đạo đức, lối sống; giá trị văn hóa của tôn giáo là một bộ phận văn hóa dân tộc.
+  - [[Nhận thức]]: nhận thức của con người còn giới hạn, nhiều vấn đề khoa học chưa giải thích hết; sức mạnh tự phát của tự nhiên, xã hội vẫn chi phối.
+  - [[Tâm lý]]: con người còn sợ hãi, bất an; tín ngưỡng, tôn giáo ăn sâu thành phong tục, tập quán, nếp sống tinh thần.
+- [[Bốn nguyên tắc]]:
+  - Một là, [[tôn trọng, bảo đảm quyền tự do tín ngưỡng]] và không tín ngưỡng của nhân dân: có quyền theo, không theo, thay đổi tôn giáo; không cưỡng ép, phân biệt đối xử; các tôn giáo bình đẳng trước pháp luật.
+  - Hai là, [[khắc phục dần ảnh hưởng tiêu cực]] của tôn giáo gắn liền với cải tạo xã hội cũ, xây dựng xã hội mới: tác động vào điều kiện làm phát sinh, duy trì tôn giáo (nâng cao đời sống vật chất, tinh thần, dân trí); không dùng mệnh lệnh hành chính, cưỡng chế xóa bỏ niềm tin; phát huy mặt tích cực.
+  - Ba là, [[phân biệt hai mặt chính trị và tư tưởng]]: mặt tư tưởng là khác biệt niềm tin, thế giới quan; mặt chính trị liên quan đến hiện tượng lợi dụng tôn giáo vi phạm pháp luật; tôn trọng khác biệt niềm tin, xử lý hành vi lợi dụng; không đồng nhất tín đồ, chức sắc với kẻ lợi dụng.
+  - Bốn là, có [[quan điểm lịch sử - cụ thể]]: mỗi tôn giáo có nguồn gốc, đặc điểm, vai trò khác nhau, thay đổi theo từng giai đoạn; xem xét từng tôn giáo, từng vấn đề trong hoàn cảnh cụ thể, tránh máy móc, áp đặt.
+  - Lưu ý: một số tài liệu tách thêm nguyên tắc [[đoàn kết]] giữa người theo và không theo tôn giáo, giữa các tôn giáo (thành năm nguyên tắc).
+- Kết luận phần 8.1: giải quyết vấn đề tôn giáo trong TKQĐ phải bảo đảm tự do tín ngưỡng, tôn trọng khác biệt, phát huy giá trị tích cực, từng bước khắc phục tiêu cực bằng biện pháp phù hợp.
+# 8.2/ Đặc điểm tôn giáo ở Việt Nam
+- Tôn giáo và tín ngưỡng theo [[Luật Tín ngưỡng, tôn giáo năm 2016]]:
+  - [[Tôn giáo]] là niềm tin của con người tồn tại với hệ thống quan niệm và hoạt động gồm đối tượng tôn thờ, giáo lý, giáo luật, lễ nghi và tổ chức. Ví dụ: Phật giáo, Công giáo, Cao Đài.
+  - [[Tín ngưỡng]] là niềm tin của con người thể hiện qua lễ nghi gắn với phong tục, tập quán truyền thống, mang lại bình an tinh thần cho cá nhân và cộng đồng. Ví dụ: thờ cúng tổ tiên, thờ cúng Hùng Vương.
+- [[Năm đặc điểm]]:
+  - Một là, Việt Nam là quốc gia [[có nhiều tôn giáo]]: tôn giáo du nhập (Phật giáo, Công giáo, Tin Lành, Hồi giáo), tôn giáo nội sinh (Cao Đài, Phật giáo Hòa Hảo), tín ngưỡng dân gian phong phú.
+  - Hai là, các tôn giáo [[đa dạng, đan xen, chung sống hòa bình]]: khác nhau về nguồn gốc, giáo lý, giáo luật; giao lưu, tiếp biến với văn hóa truyền thống; không có chiến tranh tôn giáo trong lịch sử.
+  - Ba là, tín đồ phần lớn là [[nhân dân lao động]], có tinh thần yêu nước, là bộ phận của cộng đồng dân tộc, có lợi ích chung với người không theo tôn giáo.
+  - Bốn là, [[chức sắc]] có vai trò, vị trí, uy tín với tín đồ: ảnh hưởng đến đời sống tinh thần, tổ chức hoạt động tôn giáo, có thể phát huy vai trò tích cực trong vận động cộng đồng, từ thiện.
+  - Năm là, các tôn giáo có [[quan hệ quốc tế]]: giao lưu văn hóa, tôn giáo, hợp tác quốc tế nhưng phải tuân thủ pháp luật, tôn trọng độc lập, chủ quyền quốc gia.
+# 8.3/ Quan điểm và chính sách tôn giáo của Việt Nam hiện nay
+- Chính sách tôn giáo là hệ thống quan điểm, chủ trương, pháp luật bảo đảm quyền tự do tín ngưỡng, tôn giáo; đoàn kết toàn dân tộc; phát huy giá trị tích cực của tôn giáo; quản lý hoạt động tôn giáo theo pháp luật. Gồm [[năm nội dung]]:
+  - Một là, tín ngưỡng, tôn giáo là [[nhu cầu tinh thần]] của một bộ phận nhân dân, đang và sẽ tồn tại cùng dân tộc trong xây dựng CNXH: tôn trọng, bảo đảm quyền tự do tín ngưỡng, không tín ngưỡng; các tôn giáo bình đẳng trước pháp luật; phát huy giá trị văn hóa, đạo đức tốt đẹp; không áp đặt việc theo hay không theo.
+  - Hai là, thực hiện nhất quán chính sách [[đại đoàn kết toàn dân tộc]]: đoàn kết người theo và không theo tôn giáo, giữa các tôn giáo; không phân biệt đối xử; tạo điều kiện cho đồng bào có đạo tham gia xây dựng, bảo vệ Tổ quốc; xử lý hành vi lợi dụng tôn giáo vi phạm pháp luật.
+  - Ba là, nội dung cốt lõi của công tác tôn giáo là [[công tác vận động quần chúng]]: chăm lo đời sống vật chất, tinh thần của đồng bào có đạo; bảo đảm quyền và lợi ích hợp pháp của tổ chức, cá nhân tôn giáo; phát huy giá trị tích cực.
+  - Bốn là, công tác tôn giáo là trách nhiệm của [[cả hệ thống chính trị]]: phối hợp các cấp, ngành, tổ chức chính trị - xã hội; kết hợp quản lý nhà nước với vận động, đối thoại; giải quyết nhu cầu chính đáng của đồng bào.
+  - Năm là, theo đạo, truyền đạo phải theo [[pháp luật]]: không cưỡng ép theo hay bỏ đạo; không lợi dụng tôn giáo xâm phạm quyền, lợi ích của người khác và xã hội, chia rẽ dân tộc, gây rối, xâm phạm an ninh quốc gia.
+# 8.4/ Liên hệ thực tiễn
+- Cơ sở pháp lý: [[Điều 24 Hiến pháp 2013]] quy định mọi người có quyền tự do tín ngưỡng, tôn giáo, theo hoặc không theo tôn giáo, các tôn giáo bình đẳng trước pháp luật; Luật Tín ngưỡng, tôn giáo năm 2016 (có hiệu lực từ 2018) cụ thể hóa quyền này.
+- Sinh hoạt tôn giáo: lễ Phật đản, lễ Giáng sinh, Tết Ramadan, lễ hội truyền thống diễn ra rộng rãi, được tạo điều kiện; hàng chục tổ chức tôn giáo được Nhà nước công nhận.
+- Hoạt động xã hội: tổ chức tôn giáo tham gia từ thiện, hỗ trợ người nghèo, cứu trợ thiên tai, giáo dục, chăm sóc sức khỏe (bếp ăn từ thiện, phòng khám, cơ sở bảo trợ); nhiều chức sắc, tín đồ tham gia Mặt trận Tổ quốc, đóng góp phong trào "sống tốt đời, đẹp đạo".
+- Giao lưu quốc tế: Đại lễ Vesak Liên Hợp Quốc được tổ chức nhiều lần tại Việt Nam.
+- Thách thức: một số thế lực lợi dụng tôn giáo, tín ngưỡng để chống phá, tà đạo, mê tín dị đoan, tranh chấp đất đai cơ sở thờ tự; cần bảo đảm tự do tín ngưỡng đồng thời xử lý nghiêm vi phạm pháp luật.
+# 8.5/ Liên hệ bản thân
+- Tôn trọng quyền tự do tín ngưỡng, không kỳ thị người theo hay không theo tôn giáo; không mê tín dị đoan; kiểm chứng thông tin liên quan đến tôn giáo trước khi chia sẻ; cảnh giác với việc lợi dụng tôn giáo để chia rẽ.
+# 8.6/ Kết luận
+- Giải quyết vấn đề tôn giáo trong TKQĐ phải dựa trên [[bốn nguyên tắc]] của chủ nghĩa Mác - Lênin.
+- Tôn giáo Việt Nam [[đa dạng, gắn bó với dân tộc]]; chính sách tôn giáo hướng tới bảo đảm tự do tín ngưỡng, phát huy giá trị tích cực của tôn giáo và củng cố khối đại đoàn kết toàn dân tộc trên cơ sở pháp luật.
+`});
+
+/* ===== Câu 9 ===== */
+RAW.push({ n: 9, short: 'Gia đình trong thời kỳ quá độ',
+title: 'Cơ sở xây dựng gia đình trong thời kỳ quá độ lên chủ nghĩa xã hội? Sự biến đổi của gia đình Việt Nam trong thời kỳ quá độ lên chủ nghĩa xã hội?',
+body: `
+# 9.1/ Cơ sở xây dựng gia đình trong TKQĐ lên CNXH
+- Khái niệm: [[gia đình]] là một hình thức [[cộng đồng xã hội đặc biệt]], hình thành, duy trì và củng cố chủ yếu trên cơ sở [[hôn nhân, huyết thống và nuôi dưỡng]], cùng những quy định về quyền và nghĩa vụ của các thành viên. Gia đình là tế bào của xã hội, là tổ ấm của mỗi người, là cầu nối giữa cá nhân và xã hội.
+- Có [[bốn cơ sở]]:
+- Một là, cơ sở [[kinh tế - xã hội]]:
+  - Phát triển LLSX, từng bước xác lập QHSX XHCN, chế độ sở hữu XHCN về TLSX thay thế chế độ tư hữu; xóa dần nguồn gốc áp bức, bóc lột, bất bình đẳng trong xã hội và gia đình.
+  - Tạo điều kiện để phụ nữ tham gia lao động xã hội, có thu nhập, nâng cao vị thế, giải phóng phụ nữ; là cơ sở để hôn nhân dựa trên [[tình yêu]], không vì lý do kinh tế, địa vị.
+- Hai là, cơ sở [[chính trị - xã hội]]:
+  - Thiết lập nhà nước của GCCN và nhân dân lao động, bảo đảm quyền làm chủ, không phân biệt nam nữ; Nhà nước xóa bỏ luật lệ cũ lạc hậu đè nặng lên phụ nữ.
+  - Xây dựng hệ thống pháp luật, chính sách xã hội (bình đẳng giới, dân số, việc làm, y tế, bảo hiểm xã hội) bảo vệ hôn nhân, gia đình, quyền phụ nữ và trẻ em.
+- Ba là, cơ sở [[văn hóa]]:
+  - Hình thành giá trị văn hóa, đạo đức mới trên nền tảng hệ tư tưởng GCCN; kế thừa truyền thống tốt đẹp của gia đình và dân tộc; khắc phục tư tưởng trọng nam khinh nữ, gia trưởng, phong tục, tập quán lạc hậu.
+  - Phát triển giáo dục - đào tạo, khoa học - công nghệ, nâng cao dân trí và trách nhiệm của các thành viên. Thiếu cơ sở văn hóa hoặc không đồng bộ với kinh tế, chính trị thì xây dựng gia đình sẽ lệch lạc, kém hiệu quả.
+- Bốn là, chế độ [[hôn nhân tiến bộ]] (ba nội dung):
+  - Hôn nhân [[tự nguyện]], dựa trên tình yêu và quyền tự do lựa chọn; bảo đảm tự do kết hôn và ly hôn theo pháp luật (không khuyến khích ly hôn vì để lại hậu quả cho vợ chồng, nhất là con cái).
+  - Hôn nhân [[một vợ một chồng]], vợ chồng bình đẳng về quyền và nghĩa vụ (tình yêu không thể chia sẻ; là cơ sở bình đẳng giữa cha mẹ - con cái, anh chị em).
+  - Hôn nhân được [[bảo đảm về pháp lý]]: thể hiện tôn trọng tình yêu, trách nhiệm với gia đình, xã hội; bảo vệ quyền và lợi ích hợp pháp; không cản trở mà là cơ sở thực hiện quyền tự do kết hôn, ly hôn.
+- Kết luận phần 9.1: bốn cơ sở tạo điều kiện kinh tế, chính trị, văn hóa, pháp lý để xây dựng gia đình bình đẳng, tiến bộ, hạnh phúc.
+# 9.2/ Sự biến đổi của gia đình Việt Nam trong TKQĐ
+- Khái niệm: [[gia đình Việt Nam trong TKQĐ]] là cộng đồng xã hội hình thành trên cơ sở hôn nhân, huyết thống, nuôi dưỡng, vừa kế thừa giá trị truyền thống, vừa biến đổi dưới tác động của CNH-HĐH, kinh tế thị trường, hội nhập; mục tiêu xây dựng gia đình [[no ấm, tiến bộ, hạnh phúc, văn minh]].
+- Các [[yếu tố tác động]]: kinh tế thị trường, CNH-HĐH và đô thị hóa, toàn cầu hóa và hội nhập (giao lưu văn hóa), [[chuyển đổi số]] và công nghệ thông tin, chính sách (dân số, kế hoạch hóa gia đình, bình đẳng giới, Luật Hôn nhân và Gia đình) cùng biến đổi quan niệm văn hóa. Làm gia đình Việt Nam biến đổi sâu sắc ở [[ba phương diện]]:
+- Biến đổi về [[quy mô và kết cấu]]:
+  - Quy mô thu nhỏ; gia đình hạt nhân (cha mẹ và con) phổ biến hơn ở cả đô thị và nông thôn; gia đình nhiều thế hệ giảm ở một số môi trường; tính độc lập, tự chủ của thành viên tăng.
+  - Tích cực: tăng tự do cá nhân, bình đẳng, riêng tư. Hạn chế: giảm hỗ trợ trực tiếp giữa các thế hệ, khó khăn chăm sóc trẻ em và người cao tuổi, các thành viên ít giao tiếp, quan hệ lỏng lẻo.
+- Biến đổi trong thực hiện [[các chức năng]]:
+  - Chức năng [[tái sản xuất con người]]: sinh ít con, chủ động kế hoạch sinh; thay đổi quan niệm số lượng, giới tính con; chú trọng chất lượng nuôi dưỡng, giáo dục.
+  - Chức năng [[kinh tế và tổ chức tiêu dùng]]: từ tự cung tự cấp sang sản xuất hàng hóa, tham gia thị trường; thu nhập đa dạng; tiêu dùng thay đổi theo mức sống.
+  - Chức năng [[nuôi dưỡng, giáo dục]]: chia sẻ với nhà trường và xã hội; đầu tư tài chính tăng, chú trọng kiến thức hiện đại, tính tự lập; nhưng áp lực công việc và công nghệ có thể giảm thời gian dạy dỗ con.
+  - Chức năng [[thỏa mãn nhu cầu tâm sinh lý, duy trì tình cảm]]: coi trọng hạnh phúc cá nhân, chia sẻ tinh thần; áp lực kinh tế và nhịp sống hiện đại có thể ảnh hưởng gắn kết.
+- Biến đổi trong [[các quan hệ gia đình]]:
+  - Quan hệ [[hôn nhân và vợ chồng]]: đề cao tự nguyện, tình yêu, bình đẳng; vị thế của phụ nữ nâng cao; mô hình người chồng là chủ gia đình duy nhất thay đổi dần (vợ làm chủ hoặc cùng làm chủ); chia sẻ lao động, chăm sóc con; còn tồn tại bạo lực gia đình, bất bình đẳng giới, xung đột hôn nhân.
+  - Quan hệ [[giữa các thế hệ]]: cha mẹ - con cái dân chủ hơn, tôn trọng nguyện vọng cá nhân; mâu thuẫn thế hệ có xu hướng giảm do ít con, nhưng khoảng cách thế hệ, di cư lao động, công nghệ ảnh hưởng gắn kết.
+# 9.3/ Liên hệ thực tiễn
+- Nhiều gia đình trẻ ở riêng nhưng vẫn giữ trách nhiệm chăm sóc cha mẹ, ông bà; vợ chồng cùng đi làm, chia sẻ việc nhà, nuôi dạy con.
+- Công nhân di cư đến các khu công nghiệp, đô thị làm gia đình xa cách, con để lại cho ông bà ("trẻ em bị bỏ lại"); điện thoại, mạng xã hội vừa giúp kết nối vừa làm giảm thời gian trò chuyện trực tiếp.
+- Mức sinh giảm ở nhiều nơi, già hóa dân số, mất cân bằng giới tính khi sinh; bạo lực gia đình, ly hôn có xu hướng tăng ở một số nhóm; Nhà nước có Luật Hôn nhân và Gia đình, Luật Phòng, chống bạo lực gia đình, phong trào "Gia đình văn hóa", Ngày Gia đình Việt Nam 28/6.
+- Phương hướng: nâng cao nhận thức xã hội về gia đình; phát triển kinh tế, nâng cao đời sống; kế thừa giá trị truyền thống, tiếp thu tiến bộ nhân loại; phát triển phong trào xây dựng gia đình văn hóa.
+# 9.4/ Liên hệ bản thân
+- Chủ động chia sẻ việc nhà; quan tâm, lắng nghe ông bà, cha mẹ; tôn trọng các thành viên; dành thời gian trực tiếp cho gia đình, dùng công nghệ hợp lý; xây dựng quan điểm tình yêu, hôn nhân tự nguyện, bình đẳng, trách nhiệm; gìn giữ truyền thống gia đình.
+# 9.5/ Kết luận
+- Xây dựng gia đình trong TKQĐ dựa trên [[bốn cơ sở]]: kinh tế - xã hội, chính trị - xã hội, văn hóa, hôn nhân tiến bộ.
+- Gia đình Việt Nam biến đổi do tác động kinh tế - xã hội; cần phát huy xu hướng tiến bộ, [[kế thừa giá trị truyền thống]], khắc phục thách thức để xây dựng gia đình no ấm, tiến bộ, hạnh phúc, văn minh.
+`});
+
+/* ===== Tiện ích ===== */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const strip = s => String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
+const words = s => String(s).match(/[\p{L}\p{N}]+/gu) || [];
+const norm = s => String(s).toLowerCase().normalize('NFC').replace(/\s+/g, ' ').trim().replace(/^[\s.,;:!?"'()]+|[\s.,;:!?"'()]+$/g, '');
+const DAY = 864e5;
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+function hash01(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  h ^= h >>> 13; h = Math.imul(h, 0x5bd1e995); h ^= h >>> 15;
+  return (h >>> 0) / 4294967296;
+}
+function lev(a, b) {
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let p = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const c = [i];
+    for (let j = 1; j <= n; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    p = c;
+  }
+  return p[n];
+}
+const today = () => { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
+
+/* ===== Chữ viết tắt (chỉ những chữ chỉ có một nghĩa trong đề cương) ===== */
+const ABBR = {
+  'GCCN': 'giai cấp công nhân', 'GCTS': 'giai cấp tư sản', 'GCND': 'giai cấp nông dân',
+  'CNTB': 'chủ nghĩa tư bản', 'CNXH': 'chủ nghĩa xã hội', 'CNCS': 'chủ nghĩa cộng sản', 'CNXHKH': 'chủ nghĩa xã hội khoa học',
+  'TBCN': 'tư bản chủ nghĩa', 'XHCN': 'xã hội chủ nghĩa', 'CSCN': 'cộng sản chủ nghĩa',
+  'ĐCS': 'Đảng Cộng sản', 'ĐCSVN': 'Đảng Cộng sản Việt Nam',
+  'LLSX': 'lực lượng sản xuất', 'QHSX': 'quan hệ sản xuất', 'TLSX': 'tư liệu sản xuất', 'PTSX': 'phương thức sản xuất',
+  'CNH-HĐH': 'công nghiệp hóa, hiện đại hóa', 'CNH': 'công nghiệp hóa', 'HĐH': 'hiện đại hóa',
+  'CM': 'cách mạng', 'CMT8': 'Cách mạng Tháng Tám', 'CMT10': 'Cách mạng Tháng Mười',
+  'VN': 'Việt Nam', 'TW': 'Trung ương', 'XH': 'xã hội', 'VH': 'văn hóa', 'NN': 'nhà nước',
+  'KHKT': 'khoa học kỹ thuật', 'KHCN': 'khoa học công nghệ', 'GDĐT': 'giáo dục đào tạo', 'PTTQ': 'phong tục tập quán',
+  'SMLS': 'sứ mệnh lịch sử', 'TKQĐ': 'thời kỳ quá độ', '1v1c': 'một vợ một chồng'
+};
+const ABBR_LC = {}; Object.keys(ABBR).forEach(k => { ABBR_LC[k.toLowerCase()] = ABBR[k]; });
+const TOK = /[\p{L}\p{N}]+(?:-[\p{L}\p{N}]+)*/gu;
+function expand(s, cap, loose) {
+  return String(s).replace(TOK, (m, off) => {
+    const e = ABBR[m] || (loose ? ABBR_LC[m.toLowerCase()] : null);
+    if (!e) return m;
+    return (cap && off === 0) ? e.charAt(0).toUpperCase() + e.slice(1) : e;
+  });
+}
+const STOP = new Set('va cua la co cac mot nhung duoc cho trong voi de khi tu nay do theo nhu o tai bang khong da se vao ra len hay hoac thi ma nen boi neu cung rat moi viec su the ca deu con tren ve'.split(' '));
+
+/* ===== Phân tích dàn ý ===== */
+function splitKw(t) {
+  const out = []; let last = 0, m; const re = /\[\[(.+?)\]\]/g;
+  while ((m = re.exec(t))) { if (m.index > last) out.push({ k: false, s: t.slice(last, m.index) }); out.push({ k: true, s: m[1] }); last = m.index + m[0].length; }
+  if (last < t.length) out.push({ k: false, s: t.slice(last) });
+  return out;
+}
+function finishNodes(nodes) {
+  nodes.forEach((n, i) => {
+    n.parts = splitKw(n.t);
+    n.plain = n.t.replace(/\[\[(.+?)\]\]/g, '$1');
+    n.kws = n.parts.filter(p => p.k).map(p => p.s);
+    let c = 0;
+    for (let j = i + 1; j < nodes.length && nodes[j].d > n.d; j++) if (nodes[j].d === n.d + 1) c++;
+    n.kids = c;
+  });
+}
+function parseAll(raw) {
+  const Q = [];
+  raw.forEach(r => {
+    const q = { n: r.n, short: r.short, title: r.title, secs: [] };
+    let sec = null;
+    r.body.split('\n').forEach(line => {
+      if (!line.trim()) return;
+      if (line.startsWith('# ')) { sec = { id: q.n + '.' + (q.secs.length + 1), q: q.n, title: line.slice(2).trim(), nodes: [], opt: false, copyOf: null }; q.secs.push(sec); return; }
+      if (line.trim() === '@opt') { sec.opt = true; return; }
+      if (line.startsWith('@copy ')) {
+        const id = line.slice(6).trim(); sec.copyOf = id;
+        const src = Q.flatMap(x => x.secs).find(s => s.id === id);
+        if (src) src.nodes.forEach((n, i) => sec.nodes.push({ id: sec.id + '.' + (i + 1), d: n.d, t: n.t }));
+        return;
+      }
+      const m = line.match(/^( *)(?:- )?(.*)$/);
+      sec.nodes.push({ id: sec.id + '.' + (sec.nodes.length + 1), d: Math.floor(m[1].length / 2), t: m[2].trim() });
+    });
+    q.secs.forEach(s => finishNodes(s.nodes));
+    Q.push(q);
+  });
+  return Q;
+}
+const QS = parseAll(RAW);
+const ALLSECS = QS.flatMap(q => q.secs);
+const qOf = n => QS.find(q => q.n === n);
+const skey = s => s.copyOf || s.id;
+const topCount = s => s.nodes.filter(n => n.d === 0).length;
+const shortSec = s => { const t = s.title.replace(/\s*\(.*\)\s*$/, ''); return t.length > 30 ? t.slice(0, 29).trim() + '…' : t; };
+
+/* ===== Trạng thái, lưu trữ, đồng bộ ===== */
+const LS = 'nhodi.cnxhkh.v2';
+const defState = () => ({ v: 1, savedAt: 0, prog: {}, exam: 0, set: { newPerDay: 4, full: false, level: 1, incOpt: false }, daily: { d: '', n: 0 }, drafts: {}, mocks: [] });
+function loadLocal() {
+  try { const r = localStorage.getItem(LS); if (r) { const d = JSON.parse(r); if (d && d.prog) { const b = defState(); return Object.assign(b, d, { set: Object.assign(b.set, d.set) }); } } } catch (e) {}
+  return defState();
+}
+let S = loadLocal();
+function saveLocal() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
+const sync = { ref: null, ready: false, busy: false, dirty: false, timer: null, off: false, status: 'local' };
+const SYNC_TXT = { local: 'Tiến độ lưu trên trình duyệt này.', waiting: 'Đang kết nối để đồng bộ tiến độ…', on: 'Tiến độ đã đồng bộ với tài khoản của bạn, mở ở máy khác vẫn thấy.', unreachable: 'Chưa kết nối được để đồng bộ. Tiến độ vẫn lưu trên máy này.', error: 'Đồng bộ đang lỗi. Tiến độ vẫn lưu trên máy này.' };
+function refreshChip() { const el = document.getElementById('syncchip'); if (el) el.textContent = SYNC_TXT[sync.status] || ''; }
+function commit() { S.savedAt = Date.now(); saveLocal(); clearTimeout(sync.timer); sync.timer = setTimeout(flush, 1500); }
+async function flush() {
+  if (!sync.ref || !sync.ready || sync.off) return;
+  if (sync.busy) { sync.dirty = true; return; }
+  sync.busy = true;
+  try { await sync.ref.set({ savedAt: S.savedAt, json: JSON.stringify(Object.assign({}, S, { drafts: {} })) }); sync.status = 'on'; }
+  catch (e) { sync.status = 'error'; }
+  finally { sync.busy = false; refreshChip(); if (sync.dirty) { sync.dirty = false; flush(); } }
+}
+async function initSync() {
+  try {
+    if (!window.claude || !window.claude.use) return;
+    const db = await claude.use('db'), user = await claude.use('user');
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    sync.ref = db.doc('data/users/' + id + '/cnxhkh2'); sync.status = 'waiting'; refreshChip();
+    const to = setTimeout(() => { if (!sync.ready) { sync.status = 'unreachable'; refreshChip(); } }, 10000);
+    let unsub = null;
+    unsub = sync.ref.onSnapshot(snap => {
+      if (sync.ready) return;
+      const fromCache = snap.metadata && snap.metadata.fromCache;
+      if (!snap.exists && fromCache) return;
+      sync.ready = true; clearTimeout(to);
+      if (snap.exists) {
+        const d = snap.data() || {};
+        if ((d.savedAt || 0) > S.savedAt && d.json) { try { const r = JSON.parse(d.json); const keep = S.drafts; const b = defState(); S = Object.assign(b, r, { set: Object.assign(b.set, r.set), drafts: keep }); saveLocal(); render(); } catch (e) {} }
+        else if ((d.savedAt || 0) < S.savedAt) sync.dirty = true;
+      } else if (S.savedAt > 0) sync.dirty = true;
+      sync.status = 'on'; refreshChip();
+      if (sync.dirty) { sync.dirty = false; flush(); }
+      setTimeout(() => { try { unsub && unsub(); } catch (e) {} }, 0);
+    }, () => { sync.status = 'error'; sync.off = true; refreshChip(); });
+  } catch (e) { sync.status = 'error'; }
+}
+
+/* ===== Lịch ôn theo mục (lặp lại ngắt quãng) ===== */
+const INTERVALS = [0, 1, 3, 7, 15];
+const prog = s => S.prog[skey(s)];
+const isNew = s => !(prog(s) && prog(s).seen > 0);
+const isMastered = s => !isNew(s) && prog(s).box >= 3;
+const isDue = s => !isNew(s) && prog(s).due <= Date.now();
+const activeSecs = q => q.secs.filter(s => S.set.incOpt || !s.opt);
+const examDays = () => S.exam && S.exam > Date.now() ? Math.ceil((S.exam - Date.now()) / DAY) : 0;
+function rate(sec, r) {
+  const k = skey(sec), wasNew = isNew(sec), now = Date.now();
+  const p = S.prog[k] || (S.prog[k] = { box: 0, due: 0, seen: 0, ok: 0, bad: 0 });
+  p.seen++;
+  let due;
+  if (r === 'forget') { p.box = 0; p.bad++; due = now; }
+  else if (r === 'vague') { p.box = Math.max(1, p.box - 1); due = now + DAY; }
+  else { p.ok++; p.box = Math.min(4, p.box + 1); due = now + INTERVALS[p.box] * DAY; }
+  if (S.exam && S.exam > now && r !== 'forget') due = Math.min(due, Math.max(now + DAY, S.exam - DAY));
+  p.due = due; p.last = now;
+  if (wasNew) { if (S.daily.d !== today()) S.daily = { d: today(), n: 0 }; S.daily.n++; }
+  commit();
+}
+function buildQueue(qn) {
+  const secs = ALLSECS.filter(s => !s.copyOf && (S.set.incOpt || !s.opt) && (qn == null || s.q === qn));
+  if (qn != null) return { list: secs.slice().sort((a, b) => (isNew(a) ? 9 : prog(a).box) - (isNew(b) ? 9 : prog(b).box)), due: 0, fresh: 0, newLeft: 0 };
+  const due = secs.filter(isDue).sort((a, b) => prog(a).box - prog(b).box || prog(a).due - prog(b).due);
+  const news = secs.filter(isNew);
+  const used = S.daily.d === today() ? S.daily.n : 0;
+  const allow = Math.max(0, S.set.newPerDay - used);
+  const fresh = news.slice(0, allow);
+  return { list: due.concat(fresh), due: due.length, fresh: fresh.length, newLeft: news.length };
+}
+function qStats(q) {
+  const secs = activeSecs(q);
+  const m = secs.filter(isMastered).length, n = secs.filter(isNew).length;
+  return { total: secs.length, m, n, l: secs.length - m - n, due: secs.filter(isDue).length };
+}
+
+/* ===== Chấm bài viết lại ===== */
+const keysOf = n => {
+  const ws = [...new Set(words(strip(expand(n.plain))).filter(w => w.length >= 3 && !STOP.has(w)))];
+  return ws.length ? ws : [...new Set(words(strip(expand(n.plain))).filter(w => w.length >= 2))];
+};
+const bagOf = text => new Set(words(strip(expand(text, false, true))));
+function gradeNodes(text, secs) {
+  const B = bagOf(text), out = [];
+  secs.forEach(s => s.nodes.forEach(n => {
+    const keys = keysOf(n), hit = keys.filter(k => B.has(k));
+    out.push({ n, s, keys, hit, ratio: keys.length ? hit.length / keys.length : null });
+  }));
+  return { B, rows: out };
+}
+function covOf(rows) {
+  let h = 0, t = 0; rows.forEach(r => { h += r.hit.length; t += r.keys.length; });
+  return t ? h / t : 0;
+}
+const stOf = r => r == null ? 'ok' : r >= 0.65 ? 'ok' : r >= 0.3 ? 'mid' : 'no';
+const suggest = c => c >= 0.75 ? 'sure' : c >= 0.4 ? 'vague' : 'forget';
+function clozeCheck(input, kw) {
+  const x = norm(expand(input, false, true)), y = norm(expand(kw));
+  if (!x) return { ok: false };
+  if (x === y) return { ok: true };
+  if (strip(x) === strip(y)) return { ok: true, note: 'thiếu dấu' };
+  if (y.length >= 6 && lev(strip(x), strip(y)) <= 1) return { ok: true, note: 'sai chính tả nhẹ' };
+  return { ok: false };
+}
+
+/* ===== Hiển thị một ý ===== */
+const WORDSPLIT = /([\p{L}\p{N}]+(?:[-–][\p{L}\p{N}]+)*)/u;
+const LEVELS = [
+  ['Đủ', 'Đọc cả bài, từ khóa in đậm'],
+  ['Từ khóa', 'Ẩn các từ khóa'],
+  ['Một nửa', 'Ẩn từ khóa và khoảng 40% các từ còn lại'],
+  ['Chữ đầu', 'Mỗi từ chỉ còn chữ cái đầu'],
+  ['Ẩn hết', 'Mỗi ý chỉ còn từ đầu tiên']
+];
+const fx = (s, cap) => S.set.full ? expand(s, cap) : s;
+const hid = (txt, cls) => '<span class="h' + (cls ? ' ' + cls : '') + '"><i>' + esc(txt) + '</i></span>';
+
+function nodeText(n, level) {
+  const P = n.parts;
+  if (level === 0) return P.map((p, i) => p.k ? '<b class="kw">' + esc(fx(p.s, i === 0)) + '</b>' : esc(fx(p.s, i === 0))).join('');
+  if (level === 1) return P.map((p, i) => p.k ? hid(fx(p.s, i === 0)) : esc(fx(p.s, i === 0))).join('');
+  if (level === 4) {
+    const all = P.map((p, i) => fx(p.s, i === 0)).join('');
+    const m = all.match(/^[^\p{L}\p{N}]*[\p{L}\p{N}]+(?:[-–][\p{L}\p{N}]+)*/u);
+    const head = m ? m[0] : '';
+    return esc(head) + hid(all.slice(head.length), 'blk');
+  }
+  let wi = 0;
+  return P.map((p, i) => fx(p.s, i === 0).split(WORDSPLIT).map((seg, k) => {
+    if (k % 2 === 0) return esc(seg);
+    const idx = wi++;
+    if (level === 3) return seg.length < 2 ? esc(seg) : '<span class="h fl">' + esc(seg[0]) + '<i>' + esc(seg.slice(1)) + '</i></span>';
+    const hide = p.k || (seg.length >= 3 && hash01(n.id + ':' + idx) < 0.4);
+    return hide ? hid(seg) : esc(seg);
+  }).join('')).join('');
+}
+function nodeRow(n, level, cue) {
+  const cnt = (cue && level >= 1 && n.kids >= 2) ? ' <span class="cnt">' + n.kids + ' ý</span>' : '';
+  return '<div class="nd d' + Math.min(n.d, 4) + '"><span class="bl"></span><div class="tx">' + nodeText(n, level) + cnt + '</div></div>';
+}
+function secStatus(s) {
+  if (s.copyOf) { const o = ALLSECS.find(x => x.id === s.copyOf); return secStatus(o); }
+  if (isNew(s)) return '<span class="st n">Mới</span>';
+  return isMastered(s) ? '<span class="st m">Đã thuộc</span>' : '<span class="st l">Đang học</span>';
+}
+function secHead(s, extra) {
+  return '<div class="sh"><h3>' + esc(s.title) + '</h3><div class="row">' + (s.opt ? '<span class="tag">Đề cương ghi: bỏ qua</span>' : '') + secStatus(s) + (extra || '') + '</div></div>';
+}
+function secBlock(s, level, cue) {
+  return '<section class="card sec">' + secHead(s) + '<div class="nds">' + s.nodes.map(n => nodeRow(n, level, cue)).join('') + '</div></section>';
+}
+function scopeSecs(q, scope) {
+  if (scope && scope !== 'all') { const s = q.secs.find(x => x.id === scope); return s ? [s] : []; }
+  return activeSecs(q);
+}
+function scopeChips(q, scope) {
+  return '<div class="chips-row" role="tablist">' + ['<button class="chip' + (scope === 'all' ? ' on' : '') + '" data-act="scope" data-v="all">Cả câu</button>']
+    .concat(q.secs.map(s => '<button class="chip' + (scope === s.id ? ' on' : '') + '" data-act="scope" data-v="' + s.id + '">' + esc(shortSec(s)) + '</button>')).join('') + '</div>';
+}
+
+/* ===== Tab Đọc / Ẩn dần ===== */
+function vRead(q) {
+  return '<div class="stack">' + activeSecsAndOpt(q).map(s => secBlock(s, 0, false)).join('') + '</div>';
+}
+const activeSecsAndOpt = q => q.secs;
+function vFade(q) {
+  const lv = S.set.level, secs = scopeSecs(q, V.scope);
+  const seg = '<div class="seg" role="group" aria-label="Mức ẩn">' + LEVELS.map((l, i) =>
+    '<button class="' + (i === lv ? 'on' : '') + '" data-act="lvl" data-v="' + i + '"><b>' + i + '</b><span>' + l[0] + '</span></button>').join('') + '</div>';
+  return '<div class="stack">' + scopeChips(q, V.scope) + seg + '<p class="hint">' + esc(LEVELS[lv][1]) + '. Chạm vào chỗ bị ẩn để xem thử từng từ. Đọc to cả bài ở mỗi mức rồi mới nâng mức.</p>'
+    + '<div class="stack' + (V.peek ? ' peek' : '') + '" id="fadebox">' + secs.map(s => '<section class="card sec">' + secHead(s) + '<div class="nds">' + s.nodes.map(n => nodeRow(n, lv, true)).join('') + '</div></section>').join('') + '</div></div>';
+}
+function fadeDock() {
+  const lv = S.set.level;
+  return '<div class="dock"><div class="in"><button class="btn" data-act="lvl-dn"' + (lv <= 0 ? ' disabled' : '') + '>Dễ hơn</button>'
+    + '<button class="btn" data-act="peek">' + (V.peek ? 'Ẩn lại' : 'Xem hết') + '</button>'
+    + '<button class="btn primary" data-act="lvl-up"' + (lv >= 4 ? ' disabled' : '') + '>Khó hơn</button></div></div>';
+}
+
+/* ===== Đối chiếu bài viết với đáp án ===== */
+function annotated(n, B) {
+  return n.parts.map((p, i) => fx(p.s, i === 0).split(WORDSPLIT).map((seg, k) => {
+    if (k % 2 === 0) return esc(seg);
+    const ws = words(strip(expand(seg))).filter(w => w.length >= 3 && !STOP.has(w));
+    const miss = ws.length && ws.some(w => !B.has(w));
+    const t = esc(seg);
+    return miss ? '<em class="miss">' + t + '</em>' : (p.k ? '<b class="kw">' + t + '</b>' : t);
+  }).join('')).join('');
+}
+const RLAB = { forget: 'Quên', vague: 'Mơ hồ', sure: 'Chắc' };
+function compareHTML(text, secs, id, rateUI) {
+  const g = gradeNodes(text, secs), cov = covOf(g.rows);
+  const bySec = secs.map(s => { const rows = g.rows.filter(r => r.s === s); return { s, rows, cov: covOf(rows) }; });
+  const picks = {}; bySec.forEach(b => { picks[b.s.id] = suggest(b.cov); });
+  if (rateUI) V.cmp = { id, picks, secs };
+  const rowsHTML = bySec.map(b => {
+    const real = (b.s.copyOf || !rateUI) ? '' : '<div class="rate" data-sec="' + b.s.id + '">' + ['forget', 'vague', 'sure'].map(r => '<button class="' + (picks[b.s.id] === r ? 'sel ' : '') + r + '" data-act="pick-r" data-sec="' + b.s.id + '" data-r="' + r + '">' + RLAB[r] + '</button>').join('') + '</div>';
+    return '<div class="cmp-sec"><div class="top"><b>' + esc(b.s.title) + '</b><span class="pc">' + pct(b.cov * 100, 100) + '%</span></div>'
+      + '<div class="bar"><i class="m" style="width:' + pct(b.cov * 100, 100) + '%"></i></div>' + real + '</div>';
+  }).join('');
+  const model = bySec.map(b => '<div class="cmp-block"><h4>' + esc(b.s.title) + '</h4>' + b.rows.map(r =>
+    '<div class="nd d' + Math.min(r.n.d, 4) + ' cr s-' + stOf(r.ratio) + '"><span class="bl"></span><div class="tx">' + annotated(r.n, g.B) + '</div></div>').join('') + '</div>').join('');
+  return '<div class="card stack cmp"><div class="top"><h2>Kết quả đối chiếu</h2><span class="score">' + pct(cov * 100, 100) + '%</span></div>'
+    + '<p class="muted small">Tính theo số từ khóa trong đáp án mà bài của bạn đã nhắc tới. Đây là ước lượng, bạn tự chỉnh mức nhớ của từng mục bên dưới.</p>'
+    + rowsHTML + (rateUI ? '<div class="row"><button class="btn primary" data-act="save-r">Lưu vào lịch ôn</button></div>' : '') + '</div>'
+    + '<div class="card stack"><h2>Đáp án và chỗ còn thiếu</h2><p class="legend"><span><em class="miss">đỏ</em> từ khóa bạn chưa viết</span><span class="lg ok">đủ ý</span><span class="lg mid">thiếu một phần</span><span class="lg no">thiếu nhiều</span></p>' + model + '</div>';
+}
+
+/* ===== Bảng chữ viết tắt ===== */
+function vGloss() {
+  const list = Object.keys(ABBR);
+  const q = strip(V.gq || '');
+  const rows = list.filter(k => !q || strip(k).includes(q) || strip(ABBR[k]).includes(q)).map(k =>
+    '<div class="gl"><b>' + esc(k) + '</b><span>' + (V.gHide ? hid(ABBR[k]) : esc(ABBR[k])) + '</span></div>').join('') || '<p class="muted">Không có chữ viết tắt nào khớp.</p>';
+  return head() + '<div class="stack"><button class="btn quiet sm crumb" data-act="home">← Trang chủ</button><h1>Chữ viết tắt trong đề cương</h1>'
+    + '<p class="muted">Dùng cho cả hai chiều: nhìn chữ viết tắt đoán nghĩa, hoặc ngược lại. Khi viết bài, bạn gõ chữ viết tắt hay viết đủ đều được tính.</p>'
+    + '<div class="row"><input type="text" id="gq" placeholder="Tìm chữ viết tắt" value="' + esc(V.gq || '') + '" style="flex:1;min-width:180px" aria-label="Tìm chữ viết tắt">'
+    + '<button class="btn" data-act="ghide">' + (V.gHide ? 'Hiện nghĩa' : 'Che nghĩa để tự kiểm tra') + '</button></div>'
+    + '<div class="card glist">' + rows + '</div></div>';
+}
+
+/* ===== Điền khuyết ===== */
+function vCloze(q) {
+  const secs = scopeSecs(q, V.scope), C = V.cl || (V.cl = { checked: false, res: {} });
+  let tot = 0, okn = 0;
+  const body = secs.map(s => '<section class="card sec">' + secHead(s) + '<div class="nds">' + s.nodes.map(n => {
+    let k = 0;
+    const html = n.parts.map((p, i) => {
+      const t = fx(p.s, i === 0);
+      if (!p.k) return esc(t);
+      const key = n.id + '#' + (k++); tot++;
+      const r = C.res[key];
+      if (!C.checked) return '<input class="blank" type="text" data-key="' + key + '" data-n="' + n.id + '" data-k="' + (k - 1) + '" style="width:' + Math.min(Math.max(p.s.length + 2, 6), 34) + 'ch" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Chỗ trống">';
+      if (r && r.ok) { okn++; return '<span class="okw">' + esc(t) + '</span>'; }
+      return (r && r.val ? '<s class="now">' + esc(r.val) + '</s> ' : '') + '<span class="okw">' + esc(t) + '</span>';
+    }).join('');
+    return '<div class="nd d' + Math.min(n.d, 4) + '"><span class="bl"></span><div class="tx">' + html + '</div></div>';
+  }).join('') + '</div></section>').join('');
+  const sum = C.checked ? '<div class="verdict ' + (okn === tot ? 'ok' : 'mid') + '">Đúng ' + okn + '/' + tot + ' chỗ trống (' + pct(okn, tot) + '%). Chỗ sai được gạch và hiện đáp án bên cạnh.</div>' : '';
+  return '<div class="stack">' + scopeChips(q, V.scope) + '<p class="hint">Gõ từ khóa còn thiếu vào từng ô. Gõ thiếu dấu hoặc sai một chữ cái vẫn được chấp nhận, và bạn gõ chữ viết tắt hay viết đủ đều được.</p>'
+    + sum + body + '</div>'
+    + '<div class="dock"><div class="in">' + (C.checked ? '<button class="btn primary" data-act="cl-reset">Làm lại</button>' : '<button class="btn primary" data-act="cl-check">Kiểm tra</button>') + '</div></div>';
+}
+function clozeDoCheck(q) {
+  const C = V.cl; C.res = {}; C.checked = true;
+  document.querySelectorAll('.blank').forEach(inp => {
+    const sec = ALLSECS.find(s => inp.dataset.n.startsWith(s.id + '.') && s.nodes.some(n => n.id === inp.dataset.n));
+    const n = sec.nodes.find(x => x.id === inp.dataset.n);
+    const kw = n.kws[+inp.dataset.k], v = inp.value.trim();
+    C.res[inp.dataset.key] = Object.assign({ val: v }, clozeCheck(v, kw));
+  });
+}
+
+/* ===== Viết lại từ trí nhớ ===== */
+const wcount = t => words(t).length;
+/* Viết lại: chọn phần muốn viết (cả mục hoặc từng ý chính trong mục) */
+function groupsOf(s) {
+  const g = []; s.nodes.forEach((n, i) => { if (n.d === 0 || !g.length) g.push({ from: i, to: i + 1 }); else g[g.length - 1].to = i + 1; });
+  return g;
+}
+function groupLabel(s, g) {
+  const t = s.nodes[g.from].plain.replace(/^\s*[-•]\s*/, ''); const k = t.indexOf(':');
+  const l = k > 3 && k < 70 ? t.slice(0, k) : t;
+  return l.length > 56 ? l.slice(0, 55).trim() + '…' : l;
+}
+function writeSel(q) {
+  const sel = V.wsel; if (!sel) return { secs: q.secs.filter(s => !s.opt || S.set.incOpt), key: 'w' + q.n + ':all', partial: false, label: 'Cả câu' };
+  const secs = []; let partial = false;
+  q.secs.forEach(s => {
+    if (sel.includes(s.id)) { secs.push(s); return; }
+    const gs = groupsOf(s), pick = gs.filter((g, k) => sel.includes(s.id + '#' + k));
+    if (!pick.length) return;
+    if (pick.length === gs.length) { secs.push(s); return; }
+    partial = true;
+    secs.push({ id: s.id, q: s.q, title: s.title, opt: false, copyOf: s.copyOf, partial: true, nodes: pick.flatMap(g => s.nodes.slice(g.from, g.to)) });
+  });
+  return { secs, key: 'w' + q.n + ':sel:' + sel.slice().sort().join(','), partial, label: secs.length ? 'Phần đã chọn' : '' };
+}
+function vWrite(q) {
+  const W = writeSel(q), secs = W.secs, key = W.key, text = S.drafts[key] || '';
+  const sel = V.wsel, has = k => !sel || sel.includes(k);
+  const secOn = s => !sel || sel.includes(s.id) || groupsOf(s).every((g, k) => sel.includes(s.id + '#' + k));
+  const picker = '<div class="card stack"><div class="row"><button class="btn quiet" data-act="wpick-toggle">' + (V.wpick ? 'Thu gọn' : 'Chọn phần muốn viết') + '</button>'
+    + '<span class="small muted">Đang viết: ' + (!sel ? 'cả câu' : secs.length ? secs.map(s => esc(shortSec(s)) + (s.partial ? ' (một phần)' : '')).join('; ') : 'chưa chọn phần nào') + '</span></div>'
+    + (V.wpick ? '<div class="row"><button class="btn quiet" data-act="wsel-all">Chọn cả câu</button><button class="btn quiet" data-act="wsel-none">Bỏ chọn hết</button></div>'
+      + q.secs.map(s => {
+        const gs = groupsOf(s);
+        return '<div class="stack"><label class="chk"><input type="checkbox" data-act="wsel" data-k="' + s.id + '"' + (secOn(s) ? ' checked' : '') + '><b>' + esc(s.title) + '</b></label>'
+          + (gs.length > 1 ? '<div class="stack" style="padding-left:28px">' + gs.map((g, k) => '<label class="chk"><input type="checkbox" data-act="wsel" data-k="' + s.id + '#' + k + '" data-sec="' + s.id + '"' + (has(s.id) || has(s.id + '#' + k) || secOn(s) ? ' checked' : '') + '><span>' + esc(groupLabel(s, g)) + '</span></label>').join('') + '</div>' : '') + '</div>';
+      }).join('') : '') + '</div>';
+  const outline = '<details class="hint"><summary>Cần gợi ý? Xem tên các mục (không có nội dung)</summary><ul class="ol">' + secs.map(s => '<li>' + esc(s.title) + ' <span class="muted">· ' + topCount(s) + ' ý chính</span></li>').join('') + '</ul></details>';
+  const none = !secs.length;
+  return '<div class="stack">' + picker
+    + '<p class="hint">Viết lại như đang làm bài thi, không nhìn đáp án. Viết ý chính trước, chi tiết sau. Bài được lưu nháp tự động, mỗi lựa chọn phần có một bản nháp riêng.</p>' + (none ? '' : outline)
+    + (none ? '<p class="muted">Hãy chọn ít nhất một phần để bắt đầu viết.</p>' : '<div class="field"><label for="wr">Bài viết của bạn</label><textarea id="wr" data-dk="' + key + '" style="min-height:240px" placeholder="Bắt đầu viết từ trí nhớ…">' + esc(text) + '</textarea>'
+    + '<p class="small muted"><span id="wc">' + wcount(text) + '</span> từ</p></div>'
+    + '<div class="row"><button class="btn primary" data-act="w-check">Đối chiếu với đáp án</button><button class="btn quiet" data-act="w-clear">Xóa bản nháp</button></div>')
+    + (!none && V.cmpKey === key && text.trim() ? compareHTML(text, secs, key, !W.partial) : '') + '</div>';
+}
+function saveRatings() {
+  const c = V.cmp; if (!c) return;
+  let n = 0;
+  c.secs.forEach(s => { if (!s.copyOf && c.picks[s.id]) { rate(s, c.picks[s.id]); n++; } });
+  toast('Đã cập nhật lịch ôn cho ' + n + ' mục');
+}
+
+/* ===== Ôn hôm nay ===== */
+let R = null;
+function startReview(qn) {
+  const b = buildQueue(qn);
+  R = { list: b.list.slice(), i: 0, level: 4, stats: { forget: 0, vague: 0, sure: 0 }, requeued: new Set(), qn: qn, due: b.due, fresh: b.fresh };
+}
+function vReview() {
+  if (!R) startReview(null);
+  if (!R.list.length) {
+    return head() + '<div class="card stack"><h2>Hôm nay không còn mục nào cần ôn</h2><p class="muted">Các mục đã ôn sẽ quay lại đúng hạn. Bạn có thể ôn thêm một câu cụ thể, viết lại từ trí nhớ hoặc thi thử.</p><div class="row"><button class="btn primary" data-act="home">Về trang chủ</button><button class="btn" data-act="go-mock">Thi thử</button></div></div>';
+  }
+  if (R.i >= R.list.length) {
+    const t = R.stats;
+    return head() + '<div class="card stack"><p class="label">Hoàn thành</p><div class="score">' + R.list.length + ' mục</div><p>Nhớ chắc ' + t.sure + ', mơ hồ ' + t.vague + ', quên ' + t.forget + '. Mục quên sẽ quay lại sớm, mục nhớ chắc sẽ cách ngày dài hơn.</p>'
+      + '<div class="row"><button class="btn primary" data-act="home">Về trang chủ</button><button class="btn" data-act="go-mock">Thi thử</button></div></div>';
+  }
+  const s = R.list[R.i], lv = R.level, shown = lv === 0;
+  const q = qOf(s.q);
+  return head() + '<div class="sbar"><button class="btn quiet sm" data-act="home">Thoát</button><div class="prog"><i style="width:' + pct(R.i, R.list.length) + '%"></i></div><span class="n">' + (R.i + 1) + '/' + R.list.length + '</span></div>'
+    + '<p class="label">Câu ' + q.n + ' · ' + esc(q.short) + '</p>'
+    + '<div class="card sec">' + secHead(s) + '<p class="small muted" style="margin-bottom:8px">Hãy nhớ lại và nói hoặc viết ra: mục này có ' + topCount(s) + ' ý chính. Cần thì bấm Gợi ý, mỗi lần hiện thêm một ít.</p><div class="nds">' + s.nodes.map(n => nodeRow(n, lv, true)).join('') + '</div></div>'
+    + '<div class="dock"><div class="in">' + (shown
+      ? ['forget', 'vague', 'sure'].map(r => '<button class="btn ' + (r === 'sure' ? 'good' : r === 'forget' ? 'bad' : '') + '" data-act="rv-rate" data-r="' + r + '">' + ({ forget: 'Quên', vague: 'Mơ hồ', sure: 'Nhớ chắc' })[r] + '</button>').join('')
+      : '<button class="btn" data-act="rv-hint">Gợi ý</button><button class="btn primary" data-act="rv-show">Xem đáp án</button>') + '</div></div>';
+}
+function reviewRate(r) {
+  const s = R.list[R.i]; rate(s, r); R.stats[r]++;
+  if (r === 'forget' && !R.requeued.has(s.id)) { R.requeued.add(s.id); R.list.push(s); }
+  R.i++; R.level = 4; window.scrollTo(0, 0);
+}
+
+/* ===== Thi thử ===== */
+let M = null, tmr = null;
+function stopTimer() { clearInterval(tmr); tmr = null; }
+function pickMockQs(n, prefer) {
+  const w = QS.map(q => { const st = qStats(q); return { q, w: prefer ? 1 + (st.total - st.m) / Math.max(1, st.total) * 2 : 1 }; });
+  const out = [];
+  while (out.length < n && w.length) {
+    const tot = w.reduce((a, b) => a + b.w, 0); let r = Math.random() * tot, i = 0;
+    while (i < w.length - 1 && r > w[i].w) { r -= w[i].w; i++; }
+    out.push(w.splice(i, 1)[0].q.n);
+  }
+  return out.sort((a, b) => a - b);
+}
+function vMock() {
+  if (M && M.running) return vMockRun();
+  if (M && M.done) return vMockDone();
+  const last = S.mocks.slice(-5).reverse().map(m => '<div class="item"><div class="txt"><div class="t">' + new Date(m.t).toLocaleDateString('vi-VN') + ' · câu ' + m.qs.join(', ') + '</div><div class="d">Phủ ' + m.pct + '% từ khóa · ' + m.mins + ' phút</div></div></div>').join('');
+  const o = (v, cur, t) => '<option value="' + v + '"' + (String(cur) === String(v) ? ' selected' : '') + '>' + t + '</option>';
+  const cf = V.mcfg || (V.mcfg = { n: 2, mins: 45, prefer: true });
+  return head() + '<div class="stack"><button class="btn quiet sm crumb" data-act="home">← Trang chủ</button><h1>Thi thử</h1><p class="muted">Bốc ngẫu nhiên câu hỏi từ đề cương, viết bài từ trí nhớ trong thời gian giới hạn rồi đối chiếu với đáp án. Số câu và thời gian do bạn chọn, vì mình không biết cấu trúc đề thật của thầy cô.</p>'
+    + '<div class="card stack"><div class="opts"><div class="field"><label for="mn">Số câu</label><select id="mn">' + [1, 2, 3].map(v => o(v, cf.n, v + ' câu')).join('') + '</select></div>'
+    + '<div class="field"><label for="mt">Thời gian</label><select id="mt">' + [30, 45, 60, 90, 0].map(v => o(v, cf.mins, v ? v + ' phút' : 'Không giới hạn')).join('') + '</select></div></div>'
+    + '<label class="chk"><input type="checkbox" id="mp"' + (cf.prefer ? ' checked' : '') + '> Ưu tiên các câu mình chưa thuộc</label>'
+    + '<div class="row"><button class="btn primary" data-act="mock-go">Bắt đầu</button></div></div>'
+    + (last ? '<div class="card stack"><h3>Các lần thi thử gần đây</h3><div>' + last + '</div></div>' : '') + '</div>';
+}
+function startMock() {
+  const cf = V.mcfg;
+  M = { qs: pickMockQs(cf.n, cf.prefer), mins: cf.mins, start: Date.now(), end: cf.mins ? Date.now() + cf.mins * 60000 : 0, running: true, done: false };
+  M.qs.forEach(n => { S.drafts['m' + n] = ''; }); saveLocal();
+  stopTimer(); tmr = setInterval(tick, 1000);
+}
+function tick() {
+  const el = document.getElementById('tm'); if (!M || !M.running) { stopTimer(); return; }
+  const ms = M.end ? M.end - Date.now() : Date.now() - M.start;
+  if (M.end && ms <= 0) { finishMock(); render(); return; }
+  if (el) { const s = Math.max(0, Math.floor(ms / 1000)); el.textContent = String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); el.classList.toggle('low', !!M.end && s < 300); }
+}
+function vMockRun() {
+  return head() + '<div class="stack"><div class="card top"><div><p class="label">' + (M.end ? 'Thời gian còn lại' : 'Thời gian đã làm') + '</p><div class="timer" id="tm">--:--</div></div><button class="btn primary" data-act="mock-submit">Nộp bài</button></div>'
+    + M.qs.map(n => { const q = qOf(n); return '<div class="card stack"><p class="label">Câu ' + n + '</p><p class="qtitle">' + esc(q.title) + '</p><div class="field"><label for="m' + n + '">Bài làm</label><textarea id="m' + n + '" data-dk="m' + n + '" style="min-height:260px" placeholder="Viết từ trí nhớ…">' + esc(S.drafts['m' + n] || '') + '</textarea></div></div>'; }).join('')
+    + '<div class="row"><button class="btn primary" data-act="mock-submit">Nộp bài</button></div></div>';
+}
+function finishMock() {
+  stopTimer(); M.running = false; M.done = true;
+  M.res = M.qs.map(n => { const q = qOf(n), secs = activeSecs(q), text = S.drafts['m' + n] || ''; const g = gradeNodes(text, secs); return { n, q, secs, text, cov: covOf(g.rows) }; });
+  const avg = M.res.reduce((a, r) => a + r.cov, 0) / M.res.length;
+  M.pct = pct(avg * 100, 100); M.used = Math.max(1, Math.round((Date.now() - M.start) / 60000));
+  S.mocks.push({ t: Date.now(), qs: M.qs.slice(), pct: M.pct, mins: M.used }); S.mocks = S.mocks.slice(-20); commit();
+}
+function vMockDone() {
+  return head() + '<div class="stack"><div class="card stack"><p class="label">Kết quả thi thử</p><div class="score">' + M.pct + '%</div><p>Bài của bạn nhắc tới ' + M.pct + '% từ khóa trong đáp án, làm trong ' + M.used + ' phút. Đây là ước lượng theo từ khóa, không phải điểm thật.</p>'
+    + '<div class="row"><button class="btn primary" data-act="mock-save">Lưu vào lịch ôn</button><button class="btn" data-act="mock-again">Thi lại</button><button class="btn quiet" data-act="home">Về trang chủ</button></div></div>'
+    + M.res.map(r => '<details class="card"><summary><b>Câu ' + r.n + '</b> · phủ ' + pct(r.cov * 100, 100) + '% · ' + esc(r.q.short) + '</summary><div class="stack" style="margin-top:12px">' + compareHTML(r.text, r.secs, 'm' + r.n, false) + '</div></details>').join('') + '</div>';
+}
+function mockSaveRatings() {
+  let n = 0;
+  M.res.forEach(r => { const g = gradeNodes(r.text, r.secs); r.secs.forEach(s => { if (s.copyOf) return; rate(s, suggest(covOf(g.rows.filter(x => x.s === s)))); n++; }); });
+  toast('Đã cập nhật lịch ôn cho ' + n + ' mục');
+}
+
+/* ===== Trang chủ và trang từng câu ===== */
+const V = { cur: 'home', qn: null, tab: 'read', scope: 'all', peek: false, cl: null, cmp: null, cmpKey: null, gq: '', gHide: false, backup: false, focus: null, mcfg: null, wsel: null, wpick: false };
+function head() {
+  return '<div class="top"><button class="brand" data-act="home" aria-label="Về trang chủ"><img src="' + LOGO + '" alt=""><div><b>Nhớ đi</b><span>Chủ nghĩa xã hội khoa học</span></div></button></div>';
+}
+function bar(st) {
+  const t = st.total || 1;
+  return '<div class="bar" role="img" aria-label="' + st.m + ' mục đã thuộc, ' + st.l + ' đang học, ' + st.n + ' mới"><i class="m" style="width:' + pct(st.m, t) + '%"></i><i class="l" style="width:' + pct(st.l, t) + '%"></i></div>'
+    + '<div class="legend"><span><b>' + st.m + '</b> đã thuộc</span><span><b>' + st.l + '</b> đang học</span><span><b>' + st.n + '</b> mới</span></div>';
+}
+function examCard() {
+  const d = examDays();
+  const left = QS.flatMap(activeSecs).filter(s => !s.copyOf && !isMastered(s)).length;
+  const input = '<div class="row"><input type="date" id="exd" value="' + (S.exam ? new Date(S.exam).toISOString().slice(0, 10) : '') + '" aria-label="Ngày thi" style="max-width:190px"><button class="btn sm" data-act="exam-save">Lưu ngày thi</button>' + (S.exam ? '<button class="btn quiet sm" data-act="exam-clear">Xóa</button>' : '') + '</div>';
+  if (!S.exam) return '<div class="card stack"><h3>Ngày thi của bạn</h3><p class="muted small">Đặt ngày thi để Nhớ đi tính nhịp học mỗi ngày và dồn lịch ôn lại trước hôm thi.</p>' + input + '</div>';
+  if (!d) return '<div class="card stack"><h3>Ngày thi đã qua</h3>' + input + '</div>';
+  const per = Math.max(1, Math.ceil(left / Math.max(1, d - 2)));
+  const plan = d <= 2 ? 'Chỉ còn ' + d + ' ngày. Ưu tiên ôn các mục đến hạn và thi thử.' : 'Còn ' + left + ' mục chưa thuộc. Học khoảng ' + per + ' mục mới mỗi ngày là kịp, và dành 2 ngày cuối để ôn lại.';
+  return '<div class="card stack"><div class="top"><div><p class="label">Đếm ngược</p><div class="score">' + d + ' ngày</div></div></div><p>' + plan + '</p>' + input + '</div>';
+}
+function vHome() {
+  const b = buildQueue(null), n = b.list.length;
+  const today_ = n ? '<div class="today"><div><b>' + n + '</b><p>mục cần ôn hôm nay (' + b.due + ' đến hạn, ' + b.fresh + ' mục mới)</p></div><button class="btn" data-act="go-review">Ôn hôm nay</button></div>'
+    : '<div class="today"><div><p><b>Xong phần hôm nay</b></p><p>Không còn mục nào đến hạn. Bạn có thể viết lại một câu hoặc thi thử.</p></div><button class="btn" data-act="go-mock">Thi thử</button></div>';
+  const cards = QS.map(q => {
+    const st = qStats(q);
+    return '<button class="card deck" data-act="open-q" data-n="' + q.n + '"><p class="label">Câu ' + q.n + '</p><h3>' + esc(q.short) + '</h3>' + bar(st) + '<p class="small muted">' + st.total + ' mục' + (st.due ? ' · ' + st.due + ' đến hạn' : '') + '</p></button>';
+  }).join('');
+  const sel = (id, cur, opts) => '<select id="' + id + '">' + opts.map(o => '<option value="' + o[0] + '"' + (String(cur) === String(o[0]) ? ' selected' : '') + '>' + o[1] + '</option>').join('') + '</select>';
+  const settings = '<div class="card stack"><h3>Cài đặt</h3><div class="opts"><div class="field"><label for="npd">Số mục mới mỗi ngày</label>' + sel('npd', S.set.newPerDay, [[2, '2 mục'], [4, '4 mục'], [6, '6 mục'], [10, '10 mục']]) + '</div>'
+    + '<div class="field"><label for="fullab">Chữ viết tắt khi đọc</label>' + sel('fullab', S.set.full ? 1 : 0, [[0, 'Giữ nguyên như đề cương'], [1, 'Hiện đầy đủ']]) + '</div></div>'
+    + '<p class="small muted" id="syncchip">' + SYNC_TXT[sync.status] + '</p>'
+    + (V.backup ? '<div class="field"><label for="bkOut">Bản sao lưu (sao chép để cất giữ)</label><textarea id="bkOut" readonly>' + esc(JSON.stringify(Object.assign({}, S, { drafts: {} }))) + '</textarea></div>'
+      + '<div class="field"><label for="bkIn">Dán bản sao lưu để khôi phục</label><textarea id="bkIn" placeholder="Dán mã sao lưu vào đây"></textarea></div><div class="row"><button class="btn sm" data-act="bk-copy">Sao chép</button><button class="btn sm primary" data-act="bk-import">Khôi phục</button><button class="btn quiet sm" data-act="bk-toggle">Đóng</button></div>'
+      : '<div><button class="btn quiet sm" data-act="bk-toggle">Sao lưu và khôi phục</button></div>') + '</div>';
+  return head() + today_ + examCard()
+    + '<div class="stack"><h2>9 câu ôn tập</h2><div class="decks">' + cards + '</div></div>'
+    + '<div class="row"><button class="btn" data-act="go-mock">Thi thử</button><button class="btn" data-act="go-gloss">Chữ viết tắt</button></div>' + settings;
+}
+const TABS = [['read', 'Đọc'], ['fade', 'Ẩn dần'], ['cloze', 'Điền khuyết'], ['write', 'Viết lại']];
+function vQuestion(q) {
+  const st = qStats(q);
+  const tab = { read: vRead, fade: vFade, cloze: vCloze, write: vWrite }[V.tab](q);
+  const abbr = '<button class="btn quiet sm" data-act="toggle-full">' + (S.set.full ? 'Đang hiện đầy đủ chữ viết tắt' : 'Chữ viết tắt: giữ nguyên') + '</button>';
+  return head() + '<div class="stack"><button class="btn quiet sm crumb" data-act="home">← Tất cả các câu</button>'
+    + '<div class="card stack"><p class="label">Câu ' + q.n + '</p><p class="qtitle">' + esc(q.title) + '</p>' + bar(st)
+    + '<div class="row"><button class="btn primary sm" data-act="review-q">Ôn riêng câu này</button>' + abbr + '</div></div>'
+    + '<div class="tabs" role="tablist">' + TABS.map(t => '<button class="tab" role="tab" aria-selected="' + (V.tab === t[0]) + '" data-act="tab" data-v="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>'
+    + tab + '</div>' + (V.tab === 'fade' ? fadeDock() : '');
+}
+
+/* ===== Điều hướng ===== */
+const app = document.getElementById('app');
+function toast(msg) {
+  const t = document.getElementById('toast'); t.innerHTML = '<div class="toast">' + esc(msg) + '</div>';
+  clearTimeout(toast.t); toast.t = setTimeout(() => { t.innerHTML = ''; }, 2600);
+}
+function render() {
+  let h, dock = false;
+  if (V.cur === 'home') h = vHome();
+  else if (V.cur === 'q') { h = vQuestion(qOf(V.qn)); dock = V.tab === 'fade' || V.tab === 'cloze'; }
+  else if (V.cur === 'review') { h = vReview(); dock = !!(R && R.i < R.list.length); }
+  else if (V.cur === 'mock') h = vMock();
+  else h = vGloss();
+  document.body.classList.toggle('hasdock', dock);
+  app.innerHTML = '<div class="wrap">' + h + '</div>';
+  if (V.focus) { const el = document.getElementById(V.focus); if (el) { el.focus(); if (el.setSelectionRange && el.type === 'text') el.setSelectionRange(el.value.length, el.value.length); } V.focus = null; }
+  if (V.cur === 'mock') tick();
+}
+function route() {
+  const h = (location.hash || '').replace('#', '');
+  let cur = 'home', qn = null;
+  if (/^cau-\d+$/.test(h) && qOf(+h.slice(4))) { cur = 'q'; qn = +h.slice(4); }
+  else if (h === 'on-tap') cur = 'review'; else if (h === 'thi-thu') cur = 'mock'; else if (h === 'viet-tat') cur = 'gloss';
+  const key = cur + ':' + qn;
+  if (key !== V.key) {
+    V.key = key; window.scrollTo(0, 0);
+    if (cur !== 'mock') stopTimer();
+    if (cur === 'q') { V.qn = qn; V.tab = 'read'; V.scope = 'all'; V.peek = false; V.cl = null; V.cmp = null; V.cmpKey = null; V.wsel = null; V.wpick = false; }
+    if (cur === 'review' && !(R && R.keep)) startReview(null);
+    if (R) R.keep = false;
+    if (cur === 'mock' && M && M.done) M = null;
+  }
+  V.cur = cur; render();
+}
+function go(h) {
+  const t = h ? '#' + h : '';
+  if ((location.hash || '') !== t) { try { location.hash = t; } catch (e) {} }
+  route();
+}
+window.addEventListener('hashchange', route);
+
+function act(a, d, el) {
+  switch (a) {
+    case 'home': go(''); return;
+    case 'open-q': go('cau-' + d.n); return;
+    case 'go-review': go('on-tap'); return;
+    case 'go-mock': M = null; go('thi-thu'); return;
+    case 'go-gloss': go('viet-tat'); return;
+    case 'review-q': startReview(V.qn); R.keep = true; go('on-tap'); return;
+    case 'tab': V.tab = d.v; V.cl = null; V.peek = false; break;
+    case 'scope': V.scope = d.v; V.cl = null; V.cmpKey = null; break;
+    case 'lvl': S.set.level = +d.v; V.peek = false; commit(); break;
+    case 'lvl-up': S.set.level = Math.min(4, S.set.level + 1); V.peek = false; commit(); break;
+    case 'lvl-dn': S.set.level = Math.max(0, S.set.level - 1); V.peek = false; commit(); break;
+    case 'peek': V.peek = !V.peek; break;
+    case 'toggle-full': S.set.full = !S.set.full; commit(); break;
+    case 'cl-check': clozeDoCheck(qOf(V.qn)); break;
+    case 'cl-reset': V.cl = null; break;
+    case 'wpick-toggle': V.wpick = !V.wpick; break;
+    case 'wsel-all': V.wsel = null; V.cmpKey = null; break;
+    case 'wsel-none': V.wsel = []; V.cmpKey = null; break;
+    case 'wsel': {
+      const q = qOf(V.qn), k = d.k, sid = k.split('#')[0], hasG = k.includes('#');
+      // trạng thái hiện tại thành danh sách khóa tường minh
+      let cur = V.wsel ? V.wsel.slice() : q.secs.map(x => x.id);
+      const gs = x => groupsOf(x);
+      // mở rộng mục "cả mục" thành từng ý khi bỏ một ý
+      if (hasG) {
+        const sec = q.secs.find(x => x.id === sid), n = gs(sec).length;
+        if (cur.includes(sid)) { cur = cur.filter(x => x !== sid); for (let i = 0; i < n; i++) cur.push(sid + '#' + i); }
+        cur = cur.includes(k) ? cur.filter(x => x !== k) : cur.concat(k);
+      } else {
+        const sec = q.secs.find(x => x.id === sid), n = gs(sec).length;
+        const all = cur.includes(sid) || Array.from({ length: n }, (_, i) => sid + '#' + i).every(x => cur.includes(x));
+        cur = cur.filter(x => x !== sid && !x.startsWith(sid + '#'));
+        if (!all) cur.push(sid);
+      }
+      V.wsel = cur; V.cmpKey = null; break;
+    }
+    case 'w-check': { const t = (document.getElementById('wr') || {}).value || ''; const k = document.getElementById('wr').dataset.dk; S.drafts[k] = t; saveLocal(); if (!t.trim()) { toast('Hãy viết gì đó trước khi đối chiếu'); return; } V.cmpKey = k; break; }
+    case 'w-clear': { const k = document.getElementById('wr').dataset.dk; S.drafts[k] = ''; saveLocal(); V.cmpKey = null; break; }
+    case 'pick-r': { V.cmp.picks[d.sec] = d.r; el.parentNode.querySelectorAll('button').forEach(b => b.classList.toggle('sel', b === el)); return; }
+    case 'save-r': saveRatings(); return;
+    case 'rv-hint': R.level = Math.max(0, R.level - 1); break;
+    case 'rv-show': R.level = 0; break;
+    case 'rv-rate': reviewRate(d.r); break;
+    case 'mock-go': { const cf = V.mcfg; cf.n = +$('#mn').value; cf.mins = +$('#mt').value; cf.prefer = $('#mp').checked; startMock(); break; }
+    case 'mock-submit': { M.qs.forEach(n => { const t = document.getElementById('m' + n); if (t) S.drafts['m' + n] = t.value; }); saveLocal(); finishMock(); window.scrollTo(0, 0); break; }
+    case 'mock-save': mockSaveRatings(); return;
+    case 'mock-again': M = null; break;
+    case 'ghide': V.gHide = !V.gHide; break;
+    case 'exam-save': { const v = $('#exd').value; if (!v) { toast('Hãy chọn một ngày'); return; } S.exam = new Date(v + 'T08:00:00').getTime(); commit(); break; }
+    case 'exam-clear': S.exam = 0; commit(); break;
+    case 'bk-toggle': V.backup = !V.backup; break;
+    case 'bk-copy': { const o = $('#bkOut'); o.select(); try { navigator.clipboard.writeText(o.value).then(() => toast('Đã sao chép'), () => toast('Hãy chọn và sao chép thủ công')); } catch (e) { toast('Hãy chọn và sao chép thủ công'); } return; }
+    case 'bk-import':
+      try { const r = JSON.parse($('#bkIn').value); if (!r || !r.prog) throw 0; const b = defState(); S = Object.assign(b, r, { set: Object.assign(b.set, r.set), drafts: S.drafts }); commit(); V.backup = false; toast('Đã khôi phục tiến độ'); }
+      catch (e) { toast('Mã sao lưu không hợp lệ'); return; }
+      break;
+    default: return;
+  }
+  render();
+}
+app.addEventListener('click', e => {
+  const h = e.target.closest('.h');
+  if (h) { h.classList.toggle('on'); return; }
+  const el = e.target.closest('[data-act]'); if (!el || el.disabled) return;
+  act(el.dataset.act, el.dataset, el);
+});
+let dtm = null;
+app.addEventListener('input', e => {
+  const t = e.target;
+  if (t.dataset && t.dataset.dk) {
+    S.drafts[t.dataset.dk] = t.value; clearTimeout(dtm); dtm = setTimeout(saveLocal, 400);
+    const wc = document.getElementById('wc'); if (wc) wc.textContent = wcount(t.value);
+  } else if (t.id === 'gq') { V.gq = t.value; V.focus = 'gq'; render(); }
+});
+app.addEventListener('change', e => {
+  const t = e.target;
+  if (t.id === 'npd') { S.set.newPerDay = +t.value; commit(); render(); }
+  else if (t.id === 'fullab') { S.set.full = t.value === '1'; commit(); render(); }
+  else if (t.id === 'incopt') { S.set.incOpt = t.checked; commit(); render(); }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('blank')) { e.preventDefault(); if (V.cl && !V.cl.checked) { clozeDoCheck(qOf(V.qn)); render(); } }
+});
+route();
+initSync();
+</script>
+
+</body></html>
